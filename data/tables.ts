@@ -44,7 +44,7 @@ export const TABLES: Record<string, Table> = {
       { app: "Character AI", cells: ["Unlimited", "❌", "❌", T] },
       { app: "Replika (friend mode)", cells: ["Unlimited", "❌", "❌", "7.0/10"], program: "replika" },
       { app: "Candy AI", cells: ["5 in total", "1", "❌", "7.4/10"], program: "candy-ai" },
-      { app: T, cells: [T, T, T, T] },
+      { app: "OurDream AI", cells: ["50 a day", "5 a day", "Optional (18+)", "7.6/10"], program: "ourdream-ai" },
     ],
   },
   "ai-girlfriend": {
@@ -65,7 +65,7 @@ export const TABLES: Record<string, Table> = {
       { app: "Candy AI", cells: ["5 in total", "1", "Email", "No", "7.4/10"], program: "candy-ai" },
       { app: "Character AI", cells: ["Unlimited", "—", "Email", "No", T] },
       { app: "Replika", cells: ["Unlimited (friend)", "—", "Email", "No", "7.0/10"], program: "replika" },
-      { app: T, cells: [T, T, T, T, T] },
+      { app: "OurDream AI", cells: ["50 a day", "5 a day", "Email", "No", "7.6/10"], program: "ourdream-ai" },
     ],
   },
   "chat-quality": {
