@@ -77,7 +77,7 @@ export const T = {
     footer: [
       { title: "Guides", links: [["/fr/petite-amie-ia/", "Meilleures applis de petite amie IA"], ["/fr/ia-roleplay/", "IA roleplay"], ["/fr/compagnon-ia/", "Compagnon IA"], ["/fr/petit-ami-ia/", "Petit ami IA"], ["/fr/petite-amie-ia/gratuite/", "Petite amie IA gratuite"]] },
       { title: "Alternatives", links: [["/fr/alternatives/", "Alternatives à Character AI"], ["/fr/alternatives/candy-ai/", "Alternatives à Candy AI"], ["/fr/alternatives/gratuites/", "Alternatives gratuites"], ["/fr/vs/candy-ai-vs-replika/", "Candy AI ou Replika"]] },
-      { title: "Avis", links: [["/fr/candy-ai/", "Avis Candy AI"], ["/fr/ourdream-ai/", "Avis OurDream AI"], ["/fr/crushon-ai/", "Avis CrushOn AI"], ["/fr/compagnon-ia/replika-avis/", "Avis Replika"], ["/fr/blog/", "Blog"]] },
+      { title: "Avis", links: [["/fr/candy-ai/", "Avis Candy AI"], ["/fr/ourdream-ai/", "Avis OurDream AI"], ["/fr/crushon-ai/", "Avis CrushOn AI"], ["/fr/spicychat/", "Avis SpicyChat"], ["/fr/nomi-ai/", "Avis Nomi AI"], ["/fr/secrets-ai/", "Avis Secrets AI"], ["/fr/girlfriendgpt/", "Avis GirlfriendGPT"], ["/fr/lovescape/", "Avis Lovescape"], ["/fr/darlink-ai/", "Avis DarLink AI"], ["/fr/promptchan/", "Avis PromptChan"], ["/fr/joi-ai/", "Avis Joi AI"], ["/fr/compagnon-ia/replika-avis/", "Avis Replika"]] },
       { title: "À propos", links: [["/fr/a-propos/", "Qui sommes-nous"], ["/fr/methode-de-test/", "Méthode de test"], ["/fr/affiliation/", "Affiliation"], ["/fr/mentions-legales/", "Mentions légales"], ["/fr/confidentialite/", "Confidentialité"], ["/fr/contact/", "Contact"]] },
     ],
     notFound: "Page introuvable",

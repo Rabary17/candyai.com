@@ -2,7 +2,7 @@
 // Source unique de vérité pour tous les liens affiliés.
 // Les URL et identifiants viennent des variables d'environnement (Vercel), jamais du contenu.
 
-export type ProgramId = "candy-ai" | "ourdream-ai" | "kupid-ai" | "nectar-ai" | "replika" | "crushon-ai" | "nomi-ai" | "secrets-ai" | "joi-ai" | "spicychat" | "promptchan" | "dreamgf" | "dittin-ai" | "seduced-ai" | "soulfun" | "romantic-ai" | "girlfriendgpt";
+export type ProgramId = "candy-ai" | "ourdream-ai" | "kupid-ai" | "nectar-ai" | "replika" | "crushon-ai" | "nomi-ai" | "secrets-ai" | "joi-ai" | "spicychat" | "promptchan" | "dreamgf" | "dittin-ai" | "seduced-ai" | "soulfun" | "romantic-ai" | "girlfriendgpt" | "lovescape" | "darlink-ai" | "xotic-ai";
 
 type Program = {
   name: string;
@@ -125,6 +125,24 @@ export const PROGRAMS: Record<ProgramId, Program> = {
     name: "GirlfriendGPT",
     url: env("AFF_GIRLFRIENDGPT_URL"),
     subParam: env("AFF_GIRLFRIENDGPT_SUB_PARAM"),
+    fallback: { en: "/ai-girlfriend/", fr: "/fr/petite-amie-ia/" },
+  },
+  lovescape: {
+    name: "Lovescape",
+    url: env("AFF_LOVESCAPE_URL"),
+    subParam: env("AFF_LOVESCAPE_SUB_PARAM"),
+    fallback: { en: "/ai-girlfriend/", fr: "/fr/lovescape/" },
+  },
+  "darlink-ai": {
+    name: "DarLink AI",
+    url: env("AFF_DARLINK_AI_URL"),
+    subParam: env("AFF_DARLINK_AI_SUB_PARAM"),
+    fallback: { en: "/ai-girlfriend/", fr: "/fr/darlink-ai/" },
+  },
+  "xotic-ai": {
+    name: "Xotic AI",
+    url: env("AFF_XOTIC_AI_URL"),
+    subParam: env("AFF_XOTIC_AI_SUB_PARAM"),
     fallback: { en: "/ai-girlfriend/", fr: "/fr/petite-amie-ia/" },
   },
   replika: {
