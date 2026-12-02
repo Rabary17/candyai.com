@@ -8,10 +8,11 @@
     "start": "next start",
     "lint": "tsc --noEmit",
     "check:todo": "node scripts/check-todo.mjs",
-    "prebuild": "node scripts/generation/verifier-contenu.js && node scripts/generation/verifier-lisibilite.js",
+    "prebuild": "node scripts/generation/verifier-contenu.js && node scripts/generation/verifier-lisibilite.js && node scripts/generation/verifier-liens-affiliation.js",
     "pipeline": "node scripts/seo/run-pipeline.js",
     "pipeline:sujets": "node scripts/seo/select-keyword-topics.js",
-    "test:garde-fou": "node --test scripts/generation/*.test.js"
+    "test:garde-fou": "node --test scripts/generation/*.test.js",
+    "check:liens": "node scripts/generation/verifier-liens-affiliation.js"
   },
   "dependencies": {
     "dotenv": "^16.6.1",

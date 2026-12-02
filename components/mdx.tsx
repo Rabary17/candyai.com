@@ -8,7 +8,7 @@ import { TABLES } from "@/data/tables";
 import prices from "@/data/prices.json";
 import { byRoute } from "@/lib/content";
 import { T, type Lang } from "@/lib/site";
-import type { ProgramId } from "@/lib/affiliates";
+import { PROGRAMS, type ProgramId } from "@/lib/affiliates";
 
 type Item = { q: string; a: string };
 
@@ -48,8 +48,8 @@ export function getMdxComponents(lang: Lang) {
     ),
 
     VerdictBox: (p: {
-      variant?: "duel"; score?: ReactNode; bestFor?: string; skipIf?: string; price?: string; pros?: string[]; cons?: string[];
-      a?: { name: string; score?: string; price?: string; pros: string[]; cons: string[] }; b?: { name: string; score?: string; price?: string; pros: string[]; cons: string[] };
+      variant?: "duel"; score?: ReactNode; bestFor?: string; skipIf?: string; price?: string; pros?: string[]; cons?: string[]; program?: string; cta?: string;
+      a?: { name: string; score?: string; price?: string; pros: string[]; cons: string[]; program?: string }; b?: { name: string; score?: string; price?: string; pros: string[]; cons: string[]; program?: string };
     }) => {
       if (p.variant === "duel" && p.a && p.b) {
         return (
@@ -59,7 +59,7 @@ export function getMdxComponents(lang: Lang) {
                 <div className="verdict__top"><div style={{ font: "800 22px var(--f-display)" }}>{s.name}</div>{s.score && <div className="score"><span>{rich(s.score)}<small>/10</small></span></div>}</div>
                 {s.price && <div className="verdict__price">{rich(s.price)}</div>}
                 <div className="proscons"><ul>{s.pros.map((x, k) => <li className="p" key={k}>{rich(x)}</li>)}</ul><ul>{s.cons.map((x, k) => <li className="c" key={k}>{rich(x)}</li>)}</ul></div>
-                {/candy/i.test(s.name) && <AffiliateLink placement={`duel-${i}`} className="btn btn--primary btn--block">{t.cta} →</AffiliateLink>}
+                {(() => { const prog = s.program ?? (/candy/i.test(s.name) ? "candy-ai" : undefined); return prog && prog in PROGRAMS ? <AffiliateLink program={prog as ProgramId} placement={`duel-${i}`} className="btn btn--primary btn--block">{(fr ? "Essayer " : "Try ") + PROGRAMS[prog as ProgramId].name} →</AffiliateLink> : null; })()}
               </aside>
             ))}
           </div>
@@ -74,7 +74,7 @@ export function getMdxComponents(lang: Lang) {
           </div>
           <div className="proscons"><ul>{(p.pros ?? []).map((x, k) => <li className="p" key={k}>{rich(x)}</li>)}</ul><ul>{(p.cons ?? []).map((x, k) => <li className="c" key={k}>{rich(x)}</li>)}</ul></div>
           {p.price && <div className="verdict__price">{rich(p.price)}</div>}
-          <AffiliateLink placement="verdict" className="btn btn--primary btn--lg btn--block">{t.cta} →</AffiliateLink>
+          {(() => { const prog = (p.program ?? "candy-ai") as ProgramId; return prog in PROGRAMS ? <AffiliateLink program={prog} placement="verdict" className="btn btn--primary btn--lg btn--block">{p.cta ?? (fr ? "Essayer " : "Try ") + PROGRAMS[prog].name} →</AffiliateLink> : null; })()}
         </aside>
       );
     },

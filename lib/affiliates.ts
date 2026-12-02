@@ -2,7 +2,7 @@
 // Source unique de vérité pour tous les liens affiliés.
 // Les URL et identifiants viennent des variables d'environnement (Vercel), jamais du contenu.
 
-export type ProgramId = "candy-ai" | "ourdream-ai" | "kupid-ai" | "nectar-ai" | "replika" | "crushon-ai" | "nomi-ai" | "secrets-ai" | "joi-ai";
+export type ProgramId = "candy-ai" | "ourdream-ai" | "kupid-ai" | "nectar-ai" | "replika" | "crushon-ai" | "nomi-ai" | "secrets-ai" | "joi-ai" | "spicychat" | "promptchan" | "dreamgf" | "dittin-ai" | "seduced-ai" | "soulfun" | "romantic-ai" | "girlfriendgpt";
 
 type Program = {
   name: string;
@@ -78,6 +78,54 @@ export const PROGRAMS: Record<ProgramId, Program> = {
     url: env("AFF_JOI_AI_URL"),
     subParam: env("AFF_JOI_AI_SUB_PARAM") ?? "aff_sub",
     fallback: { en: "/ai-roleplay/", fr: "/fr/ia-roleplay/" },
+  },
+  "spicychat": {
+    name: "SpicyChat",
+    url: env("AFF_SPICYCHAT_URL"),
+    subParam: env("AFF_SPICYCHAT_SUB_PARAM"),
+    fallback: { en: "/alternatives/", fr: "/fr/alternatives/" },
+  },
+  "promptchan": {
+    name: "PromptChan",
+    url: env("AFF_PROMPTCHAN_URL"),
+    subParam: env("AFF_PROMPTCHAN_SUB_PARAM"),
+    fallback: { en: "/ai-girlfriend/generator/", fr: "/fr/petite-amie-ia/creer/" },
+  },
+  "dreamgf": {
+    name: "DreamGF",
+    url: env("AFF_DREAMGF_URL"),
+    subParam: env("AFF_DREAMGF_SUB_PARAM"),
+    fallback: { en: "/ai-girlfriend/", fr: "/fr/petite-amie-ia/" },
+  },
+  "dittin-ai": {
+    name: "Dittin AI",
+    url: env("AFF_DITTIN_AI_URL"),
+    subParam: env("AFF_DITTIN_AI_SUB_PARAM"),
+    fallback: { en: "/ai-roleplay/", fr: "/fr/ia-roleplay/" },
+  },
+  "seduced-ai": {
+    name: "Seduced AI",
+    url: env("AFF_SEDUCED_AI_URL"),
+    subParam: env("AFF_SEDUCED_AI_SUB_PARAM"),
+    fallback: { en: "/ai-girlfriend/generator/", fr: "/fr/petite-amie-ia/creer/" },
+  },
+  "soulfun": {
+    name: "SoulFun",
+    url: env("AFF_SOULFUN_URL"),
+    subParam: env("AFF_SOULFUN_SUB_PARAM"),
+    fallback: { en: "/ai-girlfriend/", fr: "/fr/petite-amie-ia/" },
+  },
+  "romantic-ai": {
+    name: "Romantic AI",
+    url: env("AFF_ROMANTIC_AI_URL"),
+    subParam: env("AFF_ROMANTIC_AI_SUB_PARAM"),
+    fallback: { en: "/ai-companion/", fr: "/fr/compagnon-ia/" },
+  },
+  "girlfriendgpt": {
+    name: "GirlfriendGPT",
+    url: env("AFF_GIRLFRIENDGPT_URL"),
+    subParam: env("AFF_GIRLFRIENDGPT_SUB_PARAM"),
+    fallback: { en: "/ai-girlfriend/", fr: "/fr/petite-amie-ia/" },
   },
   replika: {
     name: "Replika",

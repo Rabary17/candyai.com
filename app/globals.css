@@ -278,3 +278,8 @@ td:first-child{font-family:var(--f-display);font-weight:700;color:var(--text)}
 .post ul,.post ol{padding-left:1.3em}
 .related--blog{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
 figure.hero__media{margin:0}
+
+/* Bannière de consentement mesure d'audience */
+.consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:560px;margin:0 auto;background:var(--surface,#16131c);color:inherit;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.consent p{margin:0;flex:1 1 260px;font-size:14px;line-height:1.45}
+.consent__actions{display:flex;gap:8px}

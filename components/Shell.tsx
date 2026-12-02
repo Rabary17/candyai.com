@@ -7,6 +7,7 @@ import { SITE_URL, SITE_NAME, T, type Lang } from "@/lib/site";
 import { AgeGate } from "./AgeGate";
 import { SiteHeader } from "./SiteHeader";
 import { StickyCta } from "./StickyCta";
+import { Analytics } from "./Analytics";
 import { JsonLd } from "./JsonLd";
 
 const display = Bricolage_Grotesque({ subsets: ["latin"], weight: ["500", "700", "800"], variable: "--font-display", display: "swap" });
@@ -37,6 +38,7 @@ export function Shell({ lang, children }: { lang: Lang; children: ReactNode }) {
           <div className="footer__bottom"><span><span className="badge18">18+</span>{t.footerNote}</span><span>© {new Date().getFullYear()} {SITE_NAME}</span></div>
         </div></footer>
         <StickyCta text={t.sticky} cta={t.cta} />
+        <Analytics lang={lang} />
       </body>
     </html>
   );
