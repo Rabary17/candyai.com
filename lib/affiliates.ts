@@ -1,6 +1,6 @@
 // lib/affiliates.ts
 // Source unique de vérité pour tous les liens affiliés.
-// Les URL et identifiants viennent des variables d'environnement (Vercel), jamais du contenu.
+// Les URL viennent des variables d'environnement (Vercel) ; à défaut, des liens CrakRevenue ci-dessous.
 
 export type ProgramId = "candy-ai" | "ourdream-ai" | "kupid-ai" | "nectar-ai" | "replika" | "crushon-ai" | "nomi-ai" | "secrets-ai" | "joi-ai" | "spicychat" | "promptchan" | "dreamgf" | "dittin-ai" | "seduced-ai" | "soulfun" | "romantic-ai" | "girlfriendgpt" | "lovescape" | "darlink-ai" | "xotic-ai";
 
@@ -29,7 +29,7 @@ const env = (key: string) => {
 export const PROGRAMS: Record<ProgramId, Program> = {
   "candy-ai": {
     name: "Candy AI",
-    url: env("AFF_CANDY_AI_URL"),
+    url: env("AFF_CANDY_AI_URL") ?? "https://t.vlmai-5.com/428338/6646?aff_sub5=SF_006OG000004lmDN", // CrakRevenue PPS
     idParam: env("AFF_CANDY_AI_ID_PARAM"),
     idValue: env("AFF_CANDY_AI_ID"),
     subParam: env("AFF_CANDY_AI_SUB_PARAM") ?? "aff_sub",
@@ -39,13 +39,13 @@ export const PROGRAMS: Record<ProgramId, Program> = {
   },
   "ourdream-ai": {
     name: "OurDream AI",
-    url: env("AFF_OURDREAM_AI_URL"),
+    url: env("AFF_OURDREAM_AI_URL") ?? "https://t.vlmai-5.com/428338/7709?aff_sub5=SF_006OG000004lmDN", // CrakRevenue PPS
     subParam: env("AFF_OURDREAM_AI_SUB_PARAM") ?? "aff_sub",
     fallback: { en: "/ourdream-ai/", fr: "/fr/ourdream-ai/" },
   },
   "kupid-ai": {
     name: "Kupid AI",
-    url: env("AFF_KUPID_AI_URL"),
+    url: env("AFF_KUPID_AI_URL") ?? "https://t.vlmai-5.com/428338/10469/0?aff_sub5=SF_006OG000004lmDN", // CrakRevenue PPS
     subParam: env("AFF_KUPID_AI_SUB_PARAM") ?? "sub1",
     fallback: { en: "/alternatives/", fr: "/fr/alternatives/" },
   },
@@ -69,26 +69,26 @@ export const PROGRAMS: Record<ProgramId, Program> = {
   },
   "secrets-ai": {
     name: "Secrets AI",
-    url: env("AFF_SECRETS_AI_URL"),
+    url: env("AFF_SECRETS_AI_URL") ?? "https://t.vlmai-5.com/428338/10381/0?aff_sub5=SF_006OG000004lmDN", // CrakRevenue PPS
     subParam: env("AFF_SECRETS_AI_SUB_PARAM") ?? "aff_sub",
     fallback: { en: "/ai-girlfriend/", fr: "/fr/petite-amie-ia/" },
   },
   "joi-ai": {
     name: "Joi AI",
-    url: env("AFF_JOI_AI_URL"),
+    url: env("AFF_JOI_AI_URL") ?? "https://t.vlmai-5.com/428338/8203?aff_sub5=SF_006OG000004lmDN", // CrakRevenue PPS
     subParam: env("AFF_JOI_AI_SUB_PARAM") ?? "aff_sub",
     fallback: { en: "/ai-roleplay/", fr: "/fr/ia-roleplay/" },
   },
   "spicychat": {
     name: "SpicyChat",
-    url: env("AFF_SPICYCHAT_URL"),
-    subParam: env("AFF_SPICYCHAT_SUB_PARAM"),
+    url: env("AFF_SPICYCHAT_URL") ?? "https://t.vlmai-5.com/428338/8372?aff_sub5=SF_006OG000004lmDN", // CrakRevenue PPS
+    subParam: env("AFF_SPICYCHAT_SUB_PARAM") ?? "aff_sub",
     fallback: { en: "/alternatives/", fr: "/fr/alternatives/" },
   },
   "promptchan": {
     name: "PromptChan",
-    url: env("AFF_PROMPTCHAN_URL"),
-    subParam: env("AFF_PROMPTCHAN_SUB_PARAM"),
+    url: env("AFF_PROMPTCHAN_URL") ?? "https://t.vlmai-5.com/428338/10338/0?aff_sub5=SF_006OG000004lmDN", // CrakRevenue PPS
+    subParam: env("AFF_PROMPTCHAN_SUB_PARAM") ?? "aff_sub",
     fallback: { en: "/ai-girlfriend/generator/", fr: "/fr/petite-amie-ia/creer/" },
   },
   "dreamgf": {
@@ -123,20 +123,20 @@ export const PROGRAMS: Record<ProgramId, Program> = {
   },
   "girlfriendgpt": {
     name: "GirlfriendGPT",
-    url: env("AFF_GIRLFRIENDGPT_URL"),
-    subParam: env("AFF_GIRLFRIENDGPT_SUB_PARAM"),
+    url: env("AFF_GIRLFRIENDGPT_URL") ?? "https://t.vlmai-5.com/428338/7477?aff_sub5=SF_006OG000004lmDN", // CrakRevenue PPS
+    subParam: env("AFF_GIRLFRIENDGPT_SUB_PARAM") ?? "aff_sub",
     fallback: { en: "/ai-girlfriend/", fr: "/fr/petite-amie-ia/" },
   },
   lovescape: {
     name: "Lovescape",
-    url: env("AFF_LOVESCAPE_URL"),
-    subParam: env("AFF_LOVESCAPE_SUB_PARAM"),
+    url: env("AFF_LOVESCAPE_URL") ?? "https://t.vlmai-5.com/428338/7886?aff_sub5=SF_006OG000004lmDN", // CrakRevenue PPS
+    subParam: env("AFF_LOVESCAPE_SUB_PARAM") ?? "aff_sub",
     fallback: { en: "/ai-girlfriend/", fr: "/fr/lovescape/" },
   },
   "darlink-ai": {
     name: "DarLink AI",
-    url: env("AFF_DARLINK_AI_URL"),
-    subParam: env("AFF_DARLINK_AI_SUB_PARAM"),
+    url: env("AFF_DARLINK_AI_URL") ?? "https://t.vlmai-5.com/428338/10345/0?aff_sub5=SF_006OG000004lmDN", // CrakRevenue PPS
+    subParam: env("AFF_DARLINK_AI_SUB_PARAM") ?? "aff_sub",
     fallback: { en: "/ai-girlfriend/", fr: "/fr/darlink-ai/" },
   },
   "xotic-ai": {
