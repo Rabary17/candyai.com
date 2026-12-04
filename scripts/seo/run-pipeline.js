@@ -187,6 +187,16 @@ async function construireArticle(sujet) {
   if (nbMarqueurs > 3) return { ok: false, lang, keyword, raison: `${nbMarqueurs} marqueurs [À VÉRIFIER]` };
   if (nbMarqueurs) corps = corps.split("\n").map((l) => (l.includes("[À VÉRIFIER") ? l.split(/(?<=[.!?])\s+/).filter((ph) => !ph.includes("[À VÉRIFIER")).join(" ") : l)).filter((l, i, arr) => !(l.trim() === "" && arr[i - 1]?.trim() === "")).join("\n");
   if (corps.includes("[À VÉRIFIER")) return { ok: false, lang, keyword, raison: "marqueur [À VÉRIFIER] non résolu" };
+  // Dates postérieures à la coupure du modèle sans source : on retire les phrases (≤ 3), sinon rejet.
+  {
+    const { auditer: _aud, CUTOFFS_OFFICIELS: _CO } = require("../generation/garde-fou-cutoff");
+    const _cut = _CO[process.env.GENERATION_MODEL || "claude-sonnet-5-5"];
+    if (_cut) {
+      const extraits = [...new Set(_aud(corps, { cutoff: _cut }).violations.filter((v) => v.type === "date-posterieure").map((v) => v.extrait))];
+      if (extraits.length > 3) return { ok: false, lang, keyword, raison: `${extraits.length} dates postérieures à la coupure` };
+      if (extraits.length) corps = corps.split("\n").map((l) => (l.trim().startsWith("#") ? l : l.split(/(?<=[.!?])\s+/).filter((ph) => !extraits.some((x) => ph.includes(x))).join(" "))).join("\n");
+    }
+  }
 
   ({ titre, corps } = await relire(lang, titre, corps));
   corps = nettoyerLiens(corps, liens);
@@ -256,6 +266,14 @@ async function main() {
 
   if (rapport.articles.length && !dryRun) {
     rapport.verification = verifier();
+    // Retire seulement les articles fautifs, puis revérifie (au lieu de tout jeter).
+    for (let essai = 0; !rapport.verification.ok && essai < 3; essai++) {
+      const fautifs = rapport.articles.filter((x) => rapport.verification.sortie.includes(path.basename(x.fichier)));
+      if (!fautifs.length) break;
+      for (const x of fautifs) { fs.rmSync(x.fichier, { force: true }); rapport.echecs.push({ lang: x.lang, keyword: x.keyword, raison: "contrôle contenu" }); }
+      rapport.articles = rapport.articles.filter((x) => !fautifs.includes(x));
+      rapport.verification = rapport.articles.length ? verifier() : { ok: false, sortie: "aucun article restant" };
+    }
     if (!rapport.verification.ok) {
       console.error("Vérification échouée — articles retirés, rien n'est commité :\n" + rapport.verification.sortie);
       for (const x of rapport.articles) fs.rmSync(x.fichier, { force: true });

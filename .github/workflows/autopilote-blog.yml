@@ -12,7 +12,7 @@ name: Autopilote blog
 
 on:
   schedule:
-    - cron: "11 6 * * *" # 06:11 UTC = 09:11 à Antananarivo (décalé de techno-play, 06:00)
+    - cron: "11 6 */2 * *" # tous les 2 jours, 06:11 UTC = 09:11 à Antananarivo
   workflow_dispatch:
     inputs:
       en:
