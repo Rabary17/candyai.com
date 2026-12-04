@@ -5,6 +5,7 @@ import { AffiliateLink } from "./AffiliateLink";
 import { PriceCalculator } from "./PriceCalculator";
 import { Todo, rich } from "./Rich";
 import { TABLES } from "@/data/tables";
+import { APPS } from "@/data/apps";
 import prices from "@/data/prices.json";
 import { byRoute } from "@/lib/content";
 import { T, type Lang } from "@/lib/site";
@@ -150,7 +151,18 @@ export function getMdxComponents(lang: Lang) {
         <AffiliateLink target="pricing" placement="offers" className="btn btn--primary">{t.cta}</AffiliateLink></div>
     ),
 
-    AppReview: ({ id }: { id: string }) => <div className="brief">{fr ? "Fiche application à compléter après test : " : "App card to complete after testing: "}{rich(id)}</div>,
+    AppReview: ({ id }: { id: string }) => {
+      const a = APPS[id];
+      if (!a) return null;
+      const rev = a.review?.[lang as "en" | "fr"];
+      return (
+        <div className="callout" style={{ display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
+          <div style={{ flex: 1, minWidth: 200 }}><strong>{a.name}</strong>{a.score && <> · {fr ? a.score.replace(".", ",") : a.score}/10</>}<br /><span style={{ color: "var(--muted)", fontSize: 14 }}>{a.price[lang as "en" | "fr"]}</span></div>
+          {rev && <Link href={rev} className="btn btn--ghost">{fr ? "Lire l’avis" : "Read the review"}</Link>}
+          {a.program && <AffiliateLink program={a.program as ProgramId} placement="appcard">{fr ? "Essayer" : "Try it"} →</AffiliateLink>}
+        </div>
+      );
+    },
 
     ContactForm: () => {
       const action = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT;
