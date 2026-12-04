@@ -12,7 +12,12 @@ name: Autopilote blog
 
 on:
   schedule:
-    - cron: "11 6 */2 * *" # tous les 2 jours, 06:11 UTC = 09:11 à Antananarivo
+    # 1 publication tous les 2 jours, heure décalée de +30 min à chaque fois (cycle de 8 jours)
+    # 06:11, 06:41, 07:11, 07:41 UTC = 09:11 → 10:41 à Antananarivo
+    - cron: "11 6 1-31/8 * *"
+    - cron: "41 6 3-31/8 * *"
+    - cron: "11 7 5-31/8 * *"
+    - cron: "41 7 7-31/8 * *"
   workflow_dispatch:
     inputs:
       en:
@@ -60,8 +65,13 @@ jobs:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: |
-          EN="${{ github.event.inputs.en || '1' }}"
-          FR="${{ github.event.inputs.fr || '1' }}"
+          # Planifié : une seule langue par run, EN et FR en alternance.
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            if [ $(( ${{ github.run_number }} % 2 )) -eq 0 ]; then EN=1; FR=0; else EN=0; FR=1; fi
+          else
+            EN="${{ github.event.inputs.en || '1' }}"
+            FR="${{ github.event.inputs.fr || '1' }}"
+          fi
           DRY="${{ github.event.inputs.dry_run == 'true' && '--dry-run' || '' }}"
           node scripts/seo/run-pipeline.js --en "$EN" --fr "$FR" --push $DRY
       - name: Rapport du run
