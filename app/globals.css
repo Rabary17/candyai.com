@@ -312,3 +312,11 @@ figure.hero__media{margin:0}
 .tested__note{margin:16px 0 14px;font:500 14px/1.6 var(--f-body,inherit);color:var(--muted,#9b93ad)}
 .tested .btn{margin-top:4px}
 @media (max-width:640px){.tested{padding:20px 16px}.tested__shots img{height:140px}}
+
+
+/* --- Bannière paysage pleine largeur (accueil + pages de destination) --- */
+.hero--banner .hero__grid{padding-bottom:28px}
+.hero__banner{margin:0 0 8px;position:relative;z-index:1}
+.hero__banner img{display:block;width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;object-position:top center;border-radius:var(--r-lg);border:1px solid rgba(255,255,255,.08);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.hero__banner figcaption{margin-top:10px;font:500 13px/1.5 var(--f-body,inherit);color:var(--muted,#9b93ad);text-align:right}
+@media (max-width:700px){.hero__banner img{aspect-ratio:16/10}}

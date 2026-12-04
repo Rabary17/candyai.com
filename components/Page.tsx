@@ -72,7 +72,7 @@ export async function DocPage({ lang, slug }: { lang: Lang; slug?: string[] }) {
         {bc.length > 1 && (
           <nav className="crumbs wrap" aria-label="breadcrumb"><ol>{bc.map((c, i) => <li key={c.url} aria-current={i === bc.length - 1 ? "page" : undefined}>{i === bc.length - 1 ? c.name : <Link href={c.url}>{c.name}</Link>}</li>)}</ol></nav>
         )}
-        <section className={`hero${f.image ? "" : " hero--solo"}`}>
+        <section className={`hero${f.image && !(f as any).imageWide ? "" : " hero--solo"}${(f as any).imageWide ? " hero--banner" : ""}`}>
           <div className="wrap hero__grid">
             <div className="hero__text">
               <h1>{f.h1}</h1>
@@ -81,10 +81,13 @@ export async function DocPage({ lang, slug }: { lang: Lang; slug?: string[] }) {
                 <div className="author"><span className="author__img" role="img" aria-label="author" /><span>{t.by} <a href={ABOUT[lang]}>{TEAM[lang]}</a> · {t.lastChecked} {f.updated}</span></div>
               )}
             </div>
-            {f.image && (
+            {f.image && !(f as any).imageWide && (
               <div className="hero__media"><Image src={f.image} alt={f.imageAlt || ""} width={960} height={640} priority sizes="(max-width: 900px) 100vw, 560px" /></div>
             )}
           </div>
+          {f.image && (f as any).imageWide && (
+            <div className="wrap"><figure className="hero__banner"><Image src={f.image} alt={f.imageAlt || ""} width={1600} height={686} priority sizes="100vw" />{(f as any).imageCaption && <figcaption>{(f as any).imageCaption}</figcaption>}</figure></div>
+          )}
         </section>
         <section className="section"><div className="wrap"><article className="prose">
           <MDXRemote source={d.body} components={getMdxComponents(lang)} options={{ blockJS: false, blockDangerousJS: true, mdxOptions: { remarkPlugins: [remarkGfm] } }} />
