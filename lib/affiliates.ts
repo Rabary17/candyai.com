@@ -46,7 +46,7 @@ export const PROGRAMS: Record<ProgramId, Program> = {
   "kupid-ai": {
     name: "Kupid AI",
     url: env("AFF_KUPID_AI_URL") ?? "https://t.vlmai-5.com/428338/10469/0?aff_sub5=SF_006OG000004lmDN", // CrakRevenue PPS
-    subParam: env("AFF_KUPID_AI_SUB_PARAM") ?? "sub1",
+    subParam: env("AFF_KUPID_AI_SUB_PARAM") ?? "aff_sub",
     fallback: { en: "/alternatives/", fr: "/fr/alternatives/" },
   },
   "nectar-ai": {
