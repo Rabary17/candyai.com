@@ -13,9 +13,9 @@ import { PROGRAMS, type ProgramId } from "@/lib/affiliates";
 
 
 const TX: Record<"es" | "de" | "it", Record<string, string>> = {
-  es: { " /mo": " /mes", "Best value": "Mejor precio", "Offers checked on ": "Ofertas revisadas el ", "Read the review": "Leer la opinión", "Try ": "Probar ", "Try it": "Probar", "Try": "Probar", "tokens/mo": "tokens/mes", "Name": "Nombre", "Subject": "Asunto", "Send": "Enviar", "Other": "Otro", "Partnership": "Colaboración", "Correction": "Corrección" },
-  de: { " /mo": " /Monat", "Best value": "Bester Preis", "Offers checked on ": "Angebote geprüft am ", "Read the review": "Zum Testbericht", "Try ": "Teste ", "Try it": "Ausprobieren", "Try": "Testen", "tokens/mo": "Tokens/Monat", "Name": "Name", "Subject": "Betreff", "Send": "Senden", "Other": "Sonstiges", "Partnership": "Partnerschaft", "Correction": "Korrektur" },
-  it: { " /mo": " /mese", "Best value": "Miglior prezzo", "Offers checked on ": "Offerte verificate il ", "Read the review": "Leggi la recensione", "Try ": "Prova ", "Try it": "Prova", "Try": "Prova", "tokens/mo": "token/mese", "Name": "Nome", "Subject": "Oggetto", "Send": "Invia", "Other": "Altro", "Partnership": "Collaborazione", "Correction": "Correzione" },
+  es: { " /mo": " /mes", "Best value": "Mejor precio", "Offers checked on ": "Ofertas revisadas el ", "Read the review": "Leer la opinión", "Try ": "Probar ", "Try it": "Probar", "Try": "Probar", "tokens/mo": "tokens/mes", "Name": "Nombre", "Subject": "Asunto", "Send": "Enviar", "Other": "Otro", "Partnership": "Colaboración", "Correction": "Corrección", "Tested by us": "Probado por nuestra redacción", "on": "el", "Our screenshots": "Nuestras capturas", "Verified facts, not marketing claims.": "Datos verificados, no promesas de marketing." },
+  de: { " /mo": " /Monat", "Best value": "Bester Preis", "Offers checked on ": "Angebote geprüft am ", "Read the review": "Zum Testbericht", "Try ": "Teste ", "Try it": "Ausprobieren", "Try": "Testen", "tokens/mo": "Tokens/Monat", "Name": "Name", "Subject": "Betreff", "Send": "Senden", "Other": "Sonstiges", "Partnership": "Partnerschaft", "Correction": "Korrektur", "Tested by us": "Von uns getestet", "on": "am", "Our screenshots": "Unsere Screenshots", "Verified facts, not marketing claims.": "Geprüfte Fakten statt Marketingversprechen." },
+  it: { " /mo": " /mese", "Best value": "Miglior prezzo", "Offers checked on ": "Offerte verificate il ", "Read the review": "Leggi la recensione", "Try ": "Prova ", "Try it": "Prova", "Try": "Prova", "tokens/mo": "token/mese", "Name": "Nome", "Subject": "Oggetto", "Send": "Invia", "Other": "Altro", "Partnership": "Collaborazione", "Correction": "Correzione", "Tested by us": "Testato dalla nostra redazione", "on": "il", "Our screenshots": "I nostri screenshot", "Verified facts, not marketing claims.": "Fatti verificati, non promesse di marketing." },
 };
 
 type Item = { q: string; a: string };
@@ -88,6 +88,48 @@ export function getMdxComponents(lang: Lang) {
         </aside>
       );
     },
+
+
+    Tested: (p: {
+      date: string;
+      items: { k: string; v: string; s?: "good" | "warn" | "bad" }[];
+      proof?: { src: string; alt: string; caption?: string }[];
+      note?: string;
+      program?: string;
+      cta?: string;
+    }) => (
+      <aside className="tested" aria-label="hands-on test">
+        <div className="tested__head">
+          <span className="tested__badge">&#10003; {tx("Tested by us", "Test\u00e9 par la r\u00e9daction")}</span>
+          <span className="tested__date">{tx("on", "le")} {p.date}</span>
+        </div>
+        <p className="tested__tag">{tx("Verified facts, not marketing claims.", "Des faits v\u00e9rifi\u00e9s, pas des promesses marketing.")}</p>
+        <ul className="tested__grid">
+          {p.items.map((it, i) => (
+            <li key={i} className={`tested__item${it.s ? ` tested__item--${it.s}` : ""}`}>
+              <span className="tested__k">{rich(it.k)}</span>
+              <span className="tested__v">{rich(it.v)}</span>
+            </li>
+          ))}
+        </ul>
+        {p.proof && p.proof.length > 0 && (
+          <div className="tested__proof">
+            <span className="eyebrow">{tx("Our screenshots", "Nos captures d\u2019\u00e9cran")}</span>
+            <div className="tested__shots">
+              {p.proof.map((f, i) => (
+                <figure key={i}><img src={f.src} alt={f.alt} loading="lazy" decoding="async" />{f.caption && <figcaption>{rich(f.caption)}</figcaption>}</figure>
+              ))}
+            </div>
+          </div>
+        )}
+        {p.note && <p className="tested__note">{rich(p.note)}</p>}
+        {p.program && p.program in PROGRAMS && (
+          <AffiliateLink program={p.program as ProgramId} placement="tested" className="btn btn--primary btn--lg btn--block">
+            {p.cta ?? (tx("Try ", "Essayer ")) + PROGRAMS[p.program as ProgramId].name} &rarr;
+          </AffiliateLink>
+        )}
+      </aside>
+    ),
 
     PriceCards: () => (
       <div>

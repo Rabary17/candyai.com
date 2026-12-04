@@ -1,7 +1,7 @@
 {
- "checked": "2026-11-25",
+ "checked": "2026-12-04",
  "currency": "USD",
- "note": "Prix publics relevés en 2026 (sources : pages de tests et page tarifs Candy AI). Revérifier chaque mois sur candy.ai avant publication.",
+ "note": "Prix relevés par la rédaction sur candy.ai le 4 décembre 2026 (1er mois à 9,99 $ sur le mensuel). Revérifier chaque mois avant publication.",
  "candyAi": {
   "plans": [
    {
@@ -58,7 +58,11 @@
    "messages": 5,
    "customCharacters": 1,
    "images": 1,
-   "note": "5 messages au total (pas par jour), d'après le centre d'aide cité par plusieurs tests"
+   "note": "5 messages au total (pas par jour) ; lors de notre test du 4 décembre 2026, le chat demandait l'abonnement dès le premier message"
+  },
+  "introOffer": {
+   "monthlyFirstMonth": 9.99,
+   "checked": "2026-12-04"
   }
  }
 }
