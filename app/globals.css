@@ -284,3 +284,4 @@ figure.hero__media{margin:0}
 .consent p{margin:0;flex:1 1 260px;font-size:14px;line-height:1.45}
 .consent__actions{display:flex;gap:8px}
 .btn--ghost{background:transparent;border:1px solid var(--line-2);color:inherit}
+.hero__media img[src*="apps"]{aspect-ratio:16/10;object-fit:contain;background:#0e0c13}
