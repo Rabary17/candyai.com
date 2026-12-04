@@ -62,7 +62,7 @@ export async function DocPage({ lang, slug }: { lang: Lang; slug?: string[] }) {
   const faq = faqItemsFromBody(d.body);
   const schema: object[] = [];
   if (bc.length > 1) schema.push({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: bc.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: SITE_URL + c.url })) });
-  if (f.template !== "page") schema.push({ "@context": "https://schema.org", "@type": "Article", headline: f.h1, description: f.description, inLanguage: lang, dateModified: f.updated, image: f.image ? SITE_URL + f.image : undefined, publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL } });
+  if (f.template !== "page") schema.push({ "@context": "https://schema.org", "@type": "Article", headline: f.h1, description: f.description, inLanguage: lang, datePublished: (f as any).date ?? f.updated, dateModified: f.updated, mainEntityOfPage: SITE_URL + d.route, image: f.image ? SITE_URL + f.image : undefined, author: { "@type": "Organization", name: lang === "fr" ? "La rédaction AI Girlfriend Rated" : "AI Girlfriend Rated editorial team", url: SITE_URL + (lang === "fr" ? "/fr/a-propos/" : "/about/") }, publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL, parentOrganization: { "@type": "Organization", name: "Anmira Studio" } } });
   if (faq.length) schema.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) });
 
   const showDisclosure = f.template === "money" || f.template === "home" || f.template === "pillar";

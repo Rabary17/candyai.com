@@ -1,7 +1,7 @@
 export type Lang = "en" | "fr";
 
 /** Hôte canonique final (sans slash). À définir dans Vercel : SITE_URL=https://www.<domaine> */
-export const SITE_URL = (process.env.SITE_URL || "https://example.com").replace(/\/$/, "");
+export const SITE_URL = (process.env.SITE_URL || "https://aigirlfriendrated.com").replace(/\/$/, "");
 export const SITE_NAME = "AI Girlfriend Rated";
 
 /** Pages qui contiennent encore des <Todo> : noindex tant que TODO_POLICY !== "allow". */

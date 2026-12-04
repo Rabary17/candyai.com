@@ -9,7 +9,7 @@ export function GET() {
   const body = [
     "# AI Girlfriend Rated — independent ratings of AI girlfriend, companion and roleplay apps (EN / FR)",
     "",
-    "> Tested reviews of Candy AI and other AI companion apps for adults: pricing with tokens, safety, free plans and alternatives.",
+    "> Independent reviews of Candy AI and other AI companion apps for adults: pricing with tokens, safety, free plans and alternatives.",
     "",
     "## Main pages (EN)", ...pick(["home", "pillar"]).filter((d) => d.lang === "en").map(line),
     "", "## Pages principales (FR)", ...pick(["home", "pillar"]).filter((d) => d.lang === "fr").map(line),
