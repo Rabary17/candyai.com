@@ -4,8 +4,8 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
-import { allDocs, getDoc, type Doc } from "@/lib/content";
-import { SITE_URL, SITE_NAME, TODO_POLICY, T, type Lang } from "@/lib/site";
+import { allDocs, getDoc, translationsOf, type Doc } from "@/lib/content";
+import { SITE_URL, SITE_NAME, TODO_POLICY, T, LOCALE, OG_LOCALE, ABOUT, TEAM, homeOf, type Lang } from "@/lib/site";
 import { getMdxComponents, faqItemsFromBody, ReadNextGrid } from "./mdx";
 import { JsonLd } from "./JsonLd";
 
@@ -15,11 +15,9 @@ export function staticParams(lang: Lang) {
 
 function alternatesOf(d: Doc) {
   const langs: Record<string, string> = {};
-  const en = d.lang === "en" ? d.route : d.front.alternate;
-  const fr = d.lang === "fr" ? d.route : d.front.alternate;
-  if (en) langs["en-US"] = en;
-  if (fr) langs["fr-FR"] = fr;
-  if (en) langs["x-default"] = en;
+  const g = translationsOf(d.route);
+  for (const [l, r] of Object.entries(g)) langs[LOCALE[l as Lang]] = r!;
+  langs["x-default"] = g.en ?? d.route;
   return langs;
 }
 
@@ -34,7 +32,7 @@ export function pageMetadata(lang: Lang, slug?: string[]): Metadata {
     robots: noindex ? { index: false, follow: true } : { index: true, follow: true },
     openGraph: {
       type: "article", siteName: SITE_NAME, title: d.front.title, description: d.front.description, url: d.route,
-      locale: lang === "fr" ? "fr_FR" : "en_US", images: d.front.image ? [{ url: d.front.image }] : undefined,
+      locale: OG_LOCALE[lang], images: d.front.image ? [{ url: d.front.image }] : undefined,
     },
     twitter: { card: "summary_large_image", title: d.front.title, description: d.front.description },
     other: { rating: "adult" },
@@ -43,7 +41,7 @@ export function pageMetadata(lang: Lang, slug?: string[]): Metadata {
 
 function crumbs(d: Doc) {
   const t = T[d.lang];
-  const items: { name: string; url: string }[] = [{ name: t.home, url: d.lang === "fr" ? "/fr/" : "/" }];
+  const items: { name: string; url: string }[] = [{ name: t.home, url: homeOf(d.lang) }];
   let acc: string[] = [];
   for (const s of d.slug) {
     acc = [...acc, s];
@@ -62,7 +60,7 @@ export async function DocPage({ lang, slug }: { lang: Lang; slug?: string[] }) {
   const faq = faqItemsFromBody(d.body);
   const schema: object[] = [];
   if (bc.length > 1) schema.push({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: bc.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: SITE_URL + c.url })) });
-  if (f.template !== "page") schema.push({ "@context": "https://schema.org", "@type": "Article", headline: f.h1, description: f.description, inLanguage: lang, datePublished: (f as any).date ?? f.updated, dateModified: f.updated, mainEntityOfPage: SITE_URL + d.route, image: f.image ? SITE_URL + f.image : undefined, author: { "@type": "Organization", name: lang === "fr" ? "La rédaction AI Girlfriend Rated" : "AI Girlfriend Rated editorial team", url: SITE_URL + (lang === "fr" ? "/fr/a-propos/" : "/about/") }, publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL, parentOrganization: { "@type": "Organization", name: "Anmira Studio" } } });
+  if (f.template !== "page") schema.push({ "@context": "https://schema.org", "@type": "Article", headline: f.h1, description: f.description, inLanguage: lang, datePublished: (f as any).date ?? f.updated, dateModified: f.updated, mainEntityOfPage: SITE_URL + d.route, image: f.image ? SITE_URL + f.image : undefined, author: { "@type": "Organization", name: TEAM[lang], url: SITE_URL + ABOUT[lang] }, publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL, parentOrganization: { "@type": "Organization", name: "Anmira Studio" } } });
   if (faq.length) schema.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) });
 
   const showDisclosure = f.template === "money" || f.template === "home" || f.template === "pillar";
@@ -80,7 +78,7 @@ export async function DocPage({ lang, slug }: { lang: Lang; slug?: string[] }) {
               <h1>{f.h1}</h1>
               {f.lede && <p className="chapo"><strong><em>{f.lede}</em></strong></p>}
               {f.template !== "page" && (
-                <div className="author"><span className="author__img" role="img" aria-label="author" /><span>{t.by} <a href={lang === "fr" ? "/fr/a-propos/" : "/about/"}>{lang === "fr" ? "la rédaction AI Girlfriend Rated" : "the AI Girlfriend Rated team"}</a> · {t.lastChecked} {f.updated}</span></div>
+                <div className="author"><span className="author__img" role="img" aria-label="author" /><span>{t.by} <a href={ABOUT[lang]}>{TEAM[lang]}</a> · {t.lastChecked} {f.updated}</span></div>
               )}
             </div>
             {f.image && (

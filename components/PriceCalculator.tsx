@@ -16,8 +16,8 @@ const L = {
   fr: { title: "Estimez votre vraie facture", sub: "1 image ≈ 4 jetons · 1 minute d'appel ≈ 3 jetons · pack ≈ 9,99 $ les 100 jetons", presets: [["Bavard · texte seul", 0, 0, "annual"], ["Régulier · 25 images + 20 min", 25, 20, "annual"], ["Intensif · 100 images + 60 min", 100, 60, "monthly"]], images: "Images par mois", minutes: "Minutes d'appel par mois", plan: "Formule", plans: { monthly: "Mensuel", quarterly: "Trimestriel", annual: "Annuel" }, out: "COÛT MENSUEL ESTIMÉ", sub2: "Abonnement", tok: "Jetons utilisés", packs: "Packs en plus", note: "Estimation indicative, taux € approximatif.", cta: "Essayer Candy AI →" },
 } as const;
 
-export function PriceCalculator({ lang = "en" }: { lang?: "en" | "fr" }) {
-  const t = L[lang];
+export function PriceCalculator({ lang = "en" }: { lang?: "en" | "fr" | "es" | "de" | "it" }) {
+  const t = L[lang === "fr" ? "fr" : "en"];
   const [img, setImg] = useState(25);
   const [min, setMin] = useState(20);
   const [plan, setPlan] = useState<Plan>("annual");

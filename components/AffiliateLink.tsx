@@ -16,8 +16,8 @@ type Props = {
 
 export function AffiliateLink({ program = "candy-ai", target, placement = "body", className = "btn btn--primary", children }: Props) {
   const pathname = usePathname() || "/";
-  const lang = pathname.startsWith("/fr") ? "fr" : "en";
-  const page = pathname.replace(/^\/fr/, "").replace(/^\/|\/$/g, "").replace(/\//g, "-") || "home";
+  const lang = (pathname.match(/^\/(fr|es|de|it)(\/|$)/) || [, "en"])[1];
+  const page = pathname.replace(/^\/(fr|es|de|it)(?=\/|$)/, "").replace(/^\/|\/$/g, "").replace(/\//g, "-") || "home";
 
   const href =
     `/go/${program}/${target ? `${target}/` : ""}` +

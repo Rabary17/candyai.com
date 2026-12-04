@@ -1,4 +1,14 @@
-export type Lang = "en" | "fr";
+export type Lang = "en" | "fr" | "es" | "de" | "it";
+export const LANGS = ["en", "fr", "es", "de", "it"] as const;
+export const LOCALE: Record<Lang, string> = { en: "en-US", fr: "fr-FR", es: "es-ES", de: "de-DE", it: "it-IT" };
+export const OG_LOCALE: Record<Lang, string> = { en: "en_US", fr: "fr_FR", es: "es_ES", de: "de_DE", it: "it_IT" };
+/** Préfixe d'URL d'une langue : "" pour l'anglais, "/fr" etc. */
+export const prefix = (lang: Lang) => (lang === "en" ? "" : `/${lang}`);
+export const homeOf = (lang: Lang) => (lang === "en" ? "/" : `/${lang}/`);
+export const ABOUT: Record<Lang, string> = { en: "/about/", fr: "/fr/a-propos/", es: "/about/", de: "/about/", it: "/about/" };
+export const TEAM: Record<Lang, string> = { en: "the AI Girlfriend Rated team", fr: "la rédaction AI Girlfriend Rated", es: "la redacción de AI Girlfriend Rated", de: "die Redaktion von AI Girlfriend Rated", it: "la redazione di AI Girlfriend Rated" };
+export const langOfPath = (p: string): Lang => { const m = p.match(/^\/(fr|es|de|it)(\/|$)/); return (m ? m[1] : "en") as Lang; };
+
 
 /** Hôte canonique final (sans slash). À définir dans Vercel : SITE_URL=https://www.<domaine> */
 export const SITE_URL = (process.env.SITE_URL || "https://aigirlfriendrated.com").replace(/\/$/, "");
@@ -81,5 +91,107 @@ export const T = {
       { title: "À propos", links: [["/fr/a-propos/", "Qui sommes-nous"], ["/fr/methode-de-test/", "Méthode de test"], ["/fr/affiliation/", "Affiliation"], ["/fr/mentions-legales/", "Mentions légales"], ["/fr/confidentialite/", "Confidentialité"], ["/fr/contact/", "Contact"]] },
     ],
     notFound: "Page introuvable",
+  },
+  es: {
+    tagline: "NOVIA Y COMPAÑERO IA · VALORADOS",
+    nav: [
+      { href: "/es/", label: "Novia IA" },
+      { href: "/es/novia-ia-gratis/", label: "Gratis" },
+      { href: "/es/alternativas-character-ai/", label: "Alternativas" },
+      { href: "/es/candy-ai/", label: "Candy AI" },
+    ],
+    cta: "Probar Candy AI",
+    disclosure: "Podemos cobrar una comisión si te suscribes con nuestros enlaces. Nunca cambia nuestra nota.",
+    disclosureLink: { href: "/affiliate-disclosure/", label: "Más información" },
+    gateTitle: "Solo para adultos",
+    gateText: "Esta guía trata de apps de compañía con IA para mayores de 18 años. Nunca publicamos imágenes explícitas.",
+    gateOk: "Tengo 18 años o más",
+    gateLeave: "Salir",
+    home: "Inicio",
+    by: "Por",
+    lastChecked: "Revisado el",
+    tldr: "En resumen",
+    faq: "Preguntas frecuentes",
+    readNext: "Sigue leyendo",
+    read: "Leer →",
+    score: "NUESTRA NOTA",
+    bestFor: "Ideal para",
+    skipIf: "Evítala si",
+    sticky: "Candy AI · desde ~3,99 $/mes",
+    footerNote: "Sitio independiente, sin relación con las apps que analizamos.",
+    footer: [
+      { title: "Guías", links: [["/es/", "Mejores apps de novia IA"], ["/es/novia-ia-gratis/", "Novia IA gratis"], ["/es/alternativas-character-ai/", "Alternativas a Character AI"]] },
+      { title: "Opiniones", links: [["/es/candy-ai/", "Candy AI"], ["/es/crushon-ai/", "CrushOn AI"], ["/es/ourdream-ai/", "OurDream AI"], ["/es/spicychat/", "SpicyChat"], ["/es/secrets-ai/", "Secrets AI"], ["/es/darlink-ai/", "DarLink AI"], ["/es/lovescape/", "Lovescape"]] },
+      { title: "Sobre nosotros", links: [["/about/", "Quiénes somos (EN)"], ["/how-we-test/", "Método (EN)"], ["/affiliate-disclosure/", "Afiliación (EN)"], ["/legal/", "Aviso legal (EN)"], ["/privacy/", "Privacidad (EN)"], ["/contact/", "Contacto (EN)"]] },
+    ],
+    notFound: "Página no encontrada",
+  },
+  de: {
+    tagline: "KI-FREUNDIN & BEGLEITER · BEWERTET",
+    nav: [
+      { href: "/de/", label: "KI-Freundin" },
+      { href: "/de/ki-freundin-kostenlos/", label: "Kostenlos" },
+      { href: "/de/character-ai-alternative/", label: "Alternativen" },
+      { href: "/de/candy-ai/", label: "Candy AI" },
+    ],
+    cta: "Candy AI testen",
+    disclosure: "Wir erhalten eventuell eine Provision, wenn du über unsere Links ein Abo abschließt. Unsere Bewertung ändert das nie.",
+    disclosureLink: { href: "/affiliate-disclosure/", label: "Mehr erfahren" },
+    gateTitle: "Nur für Erwachsene",
+    gateText: "Dieser Ratgeber behandelt KI-Begleiter-Apps für Menschen ab 18 Jahren. Wir veröffentlichen keine expliziten Bilder.",
+    gateOk: "Ich bin 18 oder älter",
+    gateLeave: "Verlassen",
+    home: "Start",
+    by: "Von",
+    lastChecked: "Geprüft am",
+    tldr: "Das Wichtigste",
+    faq: "Häufige Fragen",
+    readNext: "Weiterlesen",
+    read: "Lesen →",
+    score: "UNSERE NOTE",
+    bestFor: "Ideal für",
+    skipIf: "Nichts für dich, wenn",
+    sticky: "Candy AI · ab ~3,99 $/Monat",
+    footerNote: "Unabhängige Website, nicht mit den bewerteten Apps verbunden.",
+    footer: [
+      { title: "Ratgeber", links: [["/de/", "Beste KI-Freundin-Apps"], ["/de/ki-freundin-kostenlos/", "KI-Freundin kostenlos"], ["/de/character-ai-alternative/", "Character-AI-Alternativen"]] },
+      { title: "Erfahrungen", links: [["/de/candy-ai/", "Candy AI"], ["/de/crushon-ai/", "CrushOn AI"], ["/de/ourdream-ai/", "OurDream AI"], ["/de/spicychat/", "SpicyChat"], ["/de/secrets-ai/", "Secrets AI"], ["/de/darlink-ai/", "DarLink AI"], ["/de/lovescape/", "Lovescape"]] },
+      { title: "Über uns", links: [["/about/", "Über uns (EN)"], ["/how-we-test/", "Methode (EN)"], ["/affiliate-disclosure/", "Affiliate-Hinweis (EN)"], ["/legal/", "Impressum (EN)"], ["/privacy/", "Datenschutz (EN)"], ["/contact/", "Kontakt (EN)"]] },
+    ],
+    notFound: "Seite nicht gefunden",
+  },
+  it: {
+    tagline: "FIDANZATA E COMPAGNO IA · VALUTATI",
+    nav: [
+      { href: "/it/", label: "Fidanzata IA" },
+      { href: "/it/fidanzata-ia-gratis/", label: "Gratis" },
+      { href: "/it/alternative-character-ai/", label: "Alternative" },
+      { href: "/it/candy-ai/", label: "Candy AI" },
+    ],
+    cta: "Prova Candy AI",
+    disclosure: "Potremmo ricevere una commissione se ti abboni tramite i nostri link. Non cambia mai il nostro voto.",
+    disclosureLink: { href: "/affiliate-disclosure/", label: "Scopri di più" },
+    gateTitle: "Solo per adulti",
+    gateText: "Questa guida riguarda app di compagnia con IA per persone dai 18 anni in su. Non pubblichiamo mai immagini esplicite.",
+    gateOk: "Ho 18 anni o più",
+    gateLeave: "Esci",
+    home: "Home",
+    by: "Di",
+    lastChecked: "Verificato il",
+    tldr: "In breve",
+    faq: "Domande frequenti",
+    readNext: "Leggi anche",
+    read: "Leggi →",
+    score: "IL NOSTRO VOTO",
+    bestFor: "Ideale per",
+    skipIf: "Lasciala perdere se",
+    sticky: "Candy AI · da ~3,99 $/mese",
+    footerNote: "Sito indipendente, non affiliato alle app che recensiamo.",
+    footer: [
+      { title: "Guide", links: [["/it/", "Migliori app di fidanzata IA"], ["/it/fidanzata-ia-gratis/", "Fidanzata IA gratis"], ["/it/alternative-character-ai/", "Alternative a Character AI"]] },
+      { title: "Recensioni", links: [["/it/candy-ai/", "Candy AI"], ["/it/crushon-ai/", "CrushOn AI"], ["/it/ourdream-ai/", "OurDream AI"], ["/it/spicychat/", "SpicyChat"], ["/it/secrets-ai/", "Secrets AI"], ["/it/darlink-ai/", "DarLink AI"], ["/it/lovescape/", "Lovescape"]] },
+      { title: "Chi siamo", links: [["/about/", "Chi siamo (EN)"], ["/how-we-test/", "Metodo (EN)"], ["/affiliate-disclosure/", "Affiliazione (EN)"], ["/legal/", "Note legali (EN)"], ["/privacy/", "Privacy (EN)"], ["/contact/", "Contatti (EN)"]] },
+    ],
+    notFound: "Pagina non trovata",
   },
 } as const;

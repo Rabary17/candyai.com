@@ -20,10 +20,11 @@ export async function GET(
 ) {
   const { program, target } = await params;
   const sp = req.nextUrl.searchParams;
-  const lang = sp.get("l") === "fr" ? "fr" : "en";
+  const l = sp.get("l") ?? "en";
+  const lang = (["fr", "es", "de", "it"].includes(l) ? l : "en") as "en" | "fr" | "es" | "de" | "it";
 
   if (!isProgramId(program)) {
-    return NextResponse.redirect(new URL(lang === "fr" ? "/fr/" : "/", req.url), { status: 302, headers: HEADERS });
+    return NextResponse.redirect(new URL(lang === "en" ? "/" : `/${lang}/`, req.url), { status: 302, headers: HEADERS });
   }
 
   const subId = buildSubId({ lang, page: sp.get("p") ?? undefined, placement: sp.get("pl") ?? undefined });
@@ -34,7 +35,7 @@ export async function GET(
 
   if (!dest) {
     // Programme non configuré : on renvoie vers notre page d'avis plutôt qu'un lien cassé.
-    return NextResponse.redirect(new URL(PROGRAMS[program].fallback[lang], req.url), { status: 302, headers: HEADERS });
+    return NextResponse.redirect(new URL((lang === "en" || lang === "fr" ? PROGRAMS[program].fallback[lang] : `/${lang}/`), req.url), { status: 302, headers: HEADERS });
   }
   return NextResponse.redirect(dest, { status: 302, headers: HEADERS });
 }

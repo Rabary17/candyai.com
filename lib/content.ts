@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
-import type { Lang } from "./site";
+import { LANGS, prefix, type Lang } from "./site";
 
 const ROOT = path.join(process.cwd(), "content");
 
@@ -36,14 +36,15 @@ function toSlug(lang: Lang, file: string): string[] {
 
 export function routeOf(lang: Lang, slug: string[]) {
   const p = slug.length ? `/${slug.join("/")}/` : "/";
-  return lang === "fr" ? `/fr${p === "/" ? "/" : p}` : p;
+  return lang === "en" ? p : `${prefix(lang)}${p}`;
 }
 
 let cache: Doc[] | null = null;
 export function allDocs(): Doc[] {
   if (cache) return cache;
   const docs: Doc[] = [];
-  for (const lang of ["en", "fr"] as Lang[]) {
+  for (const lang of LANGS as readonly Lang[]) {
+    if (!fs.existsSync(path.join(ROOT, lang))) continue;
     for (const file of walk(path.join(ROOT, lang))) {
       const raw = fs.readFileSync(file, "utf8");
       const { data, content } = matter(raw);
@@ -62,4 +63,21 @@ export function getDoc(lang: Lang, slug: string[] = []) {
 
 export function byRoute(route: string) {
   return allDocs().find((d) => d.route === route) ?? null;
+}
+
+/** Groupes de traduction : composantes connexes des liens `alternate`. Renvoie { langue: route }. */
+let groups: Map<string, Partial<Record<Lang, string>>> | null = null;
+export function translationsOf(route: string): Partial<Record<Lang, string>> {
+  if (!groups) {
+    const docs = allDocs();
+    const parent = new Map<string, string>();
+    const find = (x: string): string => { while (parent.get(x) && parent.get(x) !== x) x = parent.get(x)!; return x; };
+    for (const d of docs) parent.set(d.route, d.route);
+    for (const d of docs) if (d.front.alternate && parent.has(d.front.alternate)) parent.set(find(d.route), find(d.front.alternate));
+    const byRoot = new Map<string, Partial<Record<Lang, string>>>();
+    for (const d of docs) { const r = find(d.route); const g = byRoot.get(r) ?? {}; if (!g[d.lang]) g[d.lang] = d.route; byRoot.set(r, g); }
+    groups = new Map();
+    for (const d of docs) groups.set(d.route, byRoot.get(find(d.route))!);
+  }
+  return groups.get(route) ?? {};
 }

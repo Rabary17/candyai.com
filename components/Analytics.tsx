@@ -15,7 +15,7 @@ function readConsent(): "granted" | "denied" | null {
   try { const v = localStorage.getItem(KEY); return v === "granted" || v === "denied" ? v : null; } catch { return null; }
 }
 
-export function Analytics({ lang }: { lang: "en" | "fr" }) {
+export function Analytics({ lang }: { lang: "en" | "fr" | "es" | "de" | "it" }) {
   const [consent, setConsent] = useState<"granted" | "denied" | null>(null);
   const [ready, setReady] = useState(false);
 
@@ -46,9 +46,13 @@ export function Analytics({ lang }: { lang: "en" | "fr" }) {
   };
 
   if (!GA && !CLARITY) return null;
-  const t = lang === "fr"
-    ? { text: "Nous utilisons des cookies de mesure d'audience (Google Analytics, Microsoft Clarity) pour améliorer le site.", ok: "Accepter", no: "Refuser" }
-    : { text: "We use analytics cookies (Google Analytics, Microsoft Clarity) to improve this site.", ok: "Accept", no: "Decline" };
+  const t = {
+    fr: { text: "Nous utilisons des cookies de mesure d'audience (Google Analytics, Microsoft Clarity) pour améliorer le site.", ok: "Accepter", no: "Refuser" },
+    es: { text: "Usamos cookies de analítica (Google Analytics, Microsoft Clarity) para mejorar el sitio.", ok: "Aceptar", no: "Rechazar" },
+    de: { text: "Wir nutzen Analyse-Cookies (Google Analytics, Microsoft Clarity), um die Website zu verbessern.", ok: "Akzeptieren", no: "Ablehnen" },
+    it: { text: "Usiamo cookie di analisi (Google Analytics, Microsoft Clarity) per migliorare il sito.", ok: "Accetta", no: "Rifiuta" },
+    en: { text: "We use analytics cookies (Google Analytics, Microsoft Clarity) to improve this site.", ok: "Accept", no: "Decline" },
+  }[lang];
 
   return (
     <>

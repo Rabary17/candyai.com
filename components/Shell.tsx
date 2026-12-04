@@ -1,9 +1,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
-import { allDocs } from "@/lib/content";
+import { allDocs, translationsOf } from "@/lib/content";
 import { getAllPosts, postUrl } from "@/lib/posts";
-import { SITE_URL, SITE_NAME, T, type Lang } from "@/lib/site";
+import { SITE_URL, SITE_NAME, T, homeOf, type Lang } from "@/lib/site";
 import { AgeGate } from "./AgeGate";
 import { SiteHeader } from "./SiteHeader";
 import { StickyCta } from "./StickyCta";
@@ -15,10 +15,10 @@ const body = Geist({ subsets: ["latin"], weight: ["400", "500", "600"], variable
 const mono = Geist_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono", display: "swap" });
 
 function alternatesMap() {
-  const m: Record<string, string> = {};
-  for (const d of allDocs()) if (d.front.alternate) m[d.route] = d.front.alternate;
-  m["/blog/"] = "/fr/blog/"; m["/fr/blog/"] = "/blog/";
-  for (const lang of ["en", "fr"] as const) for (const p of getAllPosts(lang)) if (p.alternate) m[postUrl(p)] = postUrl({ lang: lang === "en" ? "fr" : "en", slug: p.alternate });
+  const m: Record<string, Partial<Record<Lang, string>>> = {};
+  for (const d of allDocs()) m[d.route] = translationsOf(d.route);
+  m["/blog/"] = { en: "/blog/", fr: "/fr/blog/" }; m["/fr/blog/"] = m["/blog/"];
+  for (const lang of ["en", "fr"] as const) for (const p of getAllPosts(lang)) if (p.alternate) { const o = lang === "en" ? "fr" : "en"; m[postUrl(p)] = { [lang]: postUrl(p), [o]: postUrl({ lang: o, slug: p.alternate }) }; }
   return m;
 }
 
@@ -27,7 +27,7 @@ export function Shell({ lang, children }: { lang: Lang; children: ReactNode }) {
   return (
     <html lang={lang} className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <body>
-        <JsonLd data={[{ "@context": "https://schema.org", "@type": "Organization", name: SITE_NAME, url: SITE_URL + "/", logo: SITE_URL + "/brand/logo.svg" }, { "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: SITE_URL + (lang === "fr" ? "/fr/" : "/"), inLanguage: lang }]} />
+        <JsonLd data={[{ "@context": "https://schema.org", "@type": "Organization", name: SITE_NAME, url: SITE_URL + "/", logo: SITE_URL + "/brand/logo.svg" }, { "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: SITE_URL + homeOf(lang), inLanguage: lang }]} />
         <AgeGate title={t.gateTitle} text={t.gateText} ok={t.gateOk} leave={t.gateLeave} />
         <SiteHeader lang={lang} nav={t.nav} tagline={t.tagline} cta={t.cta} alternates={alternatesMap()} />
         {children}

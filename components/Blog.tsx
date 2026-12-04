@@ -20,13 +20,13 @@ function Card({ p, lang }: { p: Post; lang: Lang }) {
       {p.image ? <Image src={p.image} alt={p.imageAlt || ""} width={640} height={360} style={{ width: "100%", height: "auto", aspectRatio: "16/9", objectFit: "cover", borderRadius: 12 }} /> : <div className="ph" />}
       <span className="muted" style={{ fontSize: 13 }}>{date(lang, p.date)}</span>
       <span className="card__title">{p.title}</span>
-      <span className="card__more">{L[lang].read}</span>
+      <span className="card__more">{L[lang === "fr" ? "fr" : "en"].read}</span>
     </Link>
   );
 }
 
 export function blogIndexMetadata(lang: Lang): Metadata {
-  const l = L[lang];
+  const l = L[lang === "fr" ? "fr" : "en"];
   return {
     title: `${l.h1} | ${SITE_NAME}`,
     description: l.lede,
@@ -38,7 +38,7 @@ export function blogIndexMetadata(lang: Lang): Metadata {
 }
 
 export function BlogIndex({ lang }: { lang: Lang }) {
-  const l = L[lang];
+  const l = L[lang === "fr" ? "fr" : "en"];
   const posts = getAllPosts(lang);
   return (
     <main>
@@ -68,7 +68,7 @@ export function postMetadata(lang: Lang, slug: string): Metadata {
 export function PostPage({ lang, slug }: { lang: Lang; slug: string }) {
   const p = getPost(lang, slug);
   if (!p) notFound();
-  const l = L[lang];
+  const l = L[lang === "fr" ? "fr" : "en"];
   const home = lang === "fr" ? "/fr/" : "/";
   const autres = getAllPosts(lang).filter((x) => x.slug !== slug).slice(0, 3);
   const schema: object[] = [

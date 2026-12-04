@@ -11,6 +11,13 @@ import { byRoute } from "@/lib/content";
 import { T, type Lang } from "@/lib/site";
 import { PROGRAMS, type ProgramId } from "@/lib/affiliates";
 
+
+const TX: Record<"es" | "de" | "it", Record<string, string>> = {
+  es: { " /mo": " /mes", "Best value": "Mejor precio", "Offers checked on ": "Ofertas revisadas el ", "Read the review": "Leer la opinión", "Try ": "Probar ", "Try it": "Probar", "Try": "Probar", "tokens/mo": "tokens/mes", "Name": "Nombre", "Subject": "Asunto", "Send": "Enviar", "Other": "Otro", "Partnership": "Colaboración", "Correction": "Corrección" },
+  de: { " /mo": " /Monat", "Best value": "Bester Preis", "Offers checked on ": "Angebote geprüft am ", "Read the review": "Zum Testbericht", "Try ": "Teste ", "Try it": "Ausprobieren", "Try": "Testen", "tokens/mo": "Tokens/Monat", "Name": "Name", "Subject": "Betreff", "Send": "Senden", "Other": "Sonstiges", "Partnership": "Partnerschaft", "Correction": "Korrektur" },
+  it: { " /mo": " /mese", "Best value": "Miglior prezzo", "Offers checked on ": "Offerte verificate il ", "Read the review": "Leggi la recensione", "Try ": "Prova ", "Try it": "Prova", "Try": "Prova", "tokens/mo": "token/mese", "Name": "Nome", "Subject": "Oggetto", "Send": "Invia", "Other": "Altro", "Partnership": "Collaborazione", "Correction": "Correzione" },
+};
+
 type Item = { q: string; a: string };
 
 export function faqItemsFromBody(body: string): Item[] {
@@ -30,6 +37,8 @@ export function faqItemsFromBody(body: string): Item[] {
 export function getMdxComponents(lang: Lang) {
   const t = T[lang];
   const fr = lang === "fr";
+  const tx = (en: string, frs: string) => (fr ? frs : (TX[lang as "es" | "de" | "it"]?.[en] ?? en));
+  const dec = lang !== "en";
 
   const Section = ({ children, deep }: { children: ReactNode; deep?: boolean }) => (
     <div className={`block${deep ? " block--deep" : ""}`}>{children}</div>
@@ -60,7 +69,7 @@ export function getMdxComponents(lang: Lang) {
                 <div className="verdict__top"><div style={{ font: "800 22px var(--f-display)" }}>{s.name}</div>{s.score && <div className="score"><span>{rich(s.score)}<small>/10</small></span></div>}</div>
                 {s.price && <div className="verdict__price">{rich(s.price)}</div>}
                 <div className="proscons"><ul>{s.pros.map((x, k) => <li className="p" key={k}>{rich(x)}</li>)}</ul><ul>{s.cons.map((x, k) => <li className="c" key={k}>{rich(x)}</li>)}</ul></div>
-                {(() => { const prog = s.program ?? (/candy/i.test(s.name) ? "candy-ai" : undefined); return prog && prog in PROGRAMS ? <AffiliateLink program={prog as ProgramId} placement={`duel-${i}`} className="btn btn--primary btn--block">{(fr ? "Essayer " : "Try ") + PROGRAMS[prog as ProgramId].name} →</AffiliateLink> : null; })()}
+                {(() => { const prog = s.program ?? (/candy/i.test(s.name) ? "candy-ai" : undefined); return prog && prog in PROGRAMS ? <AffiliateLink program={prog as ProgramId} placement={`duel-${i}`} className="btn btn--primary btn--block">{(tx("Try ", "Essayer ")) + PROGRAMS[prog as ProgramId].name} →</AffiliateLink> : null; })()}
               </aside>
             ))}
           </div>
@@ -75,7 +84,7 @@ export function getMdxComponents(lang: Lang) {
           </div>
           <div className="proscons"><ul>{(p.pros ?? []).map((x, k) => <li className="p" key={k}>{rich(x)}</li>)}</ul><ul>{(p.cons ?? []).map((x, k) => <li className="c" key={k}>{rich(x)}</li>)}</ul></div>
           {p.price && <div className="verdict__price">{rich(p.price)}</div>}
-          {(() => { const prog = (p.program ?? "candy-ai") as ProgramId; return prog in PROGRAMS ? <AffiliateLink program={prog} placement="verdict" className="btn btn--primary btn--lg btn--block">{p.cta ?? (fr ? "Essayer " : "Try ") + PROGRAMS[prog].name} →</AffiliateLink> : null; })()}
+          {(() => { const prog = (p.program ?? "candy-ai") as ProgramId; return prog in PROGRAMS ? <AffiliateLink program={prog} placement="verdict" className="btn btn--primary btn--lg btn--block">{p.cta ?? (tx("Try ", "Essayer ")) + PROGRAMS[prog].name} →</AffiliateLink> : null; })()}
         </aside>
       );
     },
@@ -88,10 +97,10 @@ export function getMdxComponents(lang: Lang) {
             const price = "pricePerMonth" in pl ? `${pl.pricePerMonth}` : `${pl.pricePerMonthMin!.toFixed(2)}–${pl.pricePerMonthMax!.toFixed(2)}`;
             return (
               <div className={`plan${best ? " plan--best" : ""}`} key={pl.id}>
-                {best && <span className="plan__badge">{fr ? "Meilleur prix" : "Best value"}</span>}
-                <span className="plan__name">{pl.label[lang]}</span>
-                <span className="plan__price">{fr ? `~${price.replace(/\./g, ",")} $` : `~$${price}`}<small style={{ font: "500 15px var(--f-body)", color: "var(--muted)" }}>{fr ? " /mois" : " /mo"}</small></span>
-                <span className="plan__meta">{pl.tokens} {fr ? "jetons/mois" : "tokens/mo"}</span>
+                {best && <span className="plan__badge">{tx("Best value", "Meilleur prix")}</span>}
+                <span className="plan__name">{pl.label[lang === "fr" ? "fr" : "en"]}</span>
+                <span className="plan__price">{fr ? `~${price.replace(/\./g, ",")} $` : `~$${price}`}<small style={{ font: "500 15px var(--f-body)", color: "var(--muted)" }}>{tx(" /mo", " /mois")}</small></span>
+                <span className="plan__meta">{pl.tokens} {tx("tokens/mo", "jetons/mois")}</span>
                 <AffiliateLink target="pricing" placement={`plan-${pl.id}`} className={`btn btn--block${best ? " btn--primary" : ""}`}>{t.cta}</AffiliateLink>
               </div>
             );
@@ -106,13 +115,13 @@ export function getMdxComponents(lang: Lang) {
     ComparisonTable: ({ rows, columns }: { rows: string; columns?: string[]; extraColumn?: string }) => {
       const tb = TABLES[rows];
       if (!tb) return <Todo>table {rows}</Todo>;
-      const head = columns ?? tb[lang];
+      const head = columns ?? tb[lang === "fr" ? "fr" : "en"];
       return (
         <div className="table-wrap"><table>
           <thead><tr>{head.map((h) => <th key={h}>{h}</th>)}<th /></tr></thead>
           <tbody>{tb.rows.map((r, i) => (
             <tr key={i}><td>{rich(r.app)}</td>{r.cells.map((c, k) => <td key={k}>{rich(c)}</td>)}
-              <td>{r.program ? <AffiliateLink program={r.program as ProgramId} placement={`table-${rows}`} className="btn">{fr ? "Voir" : "Try"}</AffiliateLink> : null}</td></tr>
+              <td>{r.program ? <AffiliateLink program={r.program as ProgramId} placement={`table-${rows}`} className="btn">{tx("Try", "Voir")}</AffiliateLink> : null}</td></tr>
           ))}</tbody>
         </table></div>
       );
@@ -146,7 +155,7 @@ export function getMdxComponents(lang: Lang) {
     ReadNext: ({ items }: { items: string[]; variant?: string }) => <ReadNextGrid items={items} lang={lang} />,
 
     OffersBox: ({ checked, items }: { checked: string; items: { label: string; detail: string; status: string }[] }) => (
-      <div className="callout"><span className="eyebrow">{fr ? "Offres vérifiées le " : "Offers checked on "}{rich(checked)}</span>
+      <div className="callout"><span className="eyebrow">{tx("Offers checked on ", "Offres vérifiées le ")}{rich(checked)}</span>
         <ul>{items.map((o, i) => <li key={i}><b>{rich(o.label)}</b> — {rich(o.detail)} <span className="pill">{rich(o.status)}</span></li>)}</ul>
         <AffiliateLink target="pricing" placement="offers" className="btn btn--primary">{t.cta}</AffiliateLink></div>
     ),
@@ -154,26 +163,26 @@ export function getMdxComponents(lang: Lang) {
     AppReview: ({ id }: { id: string }) => {
       const a = APPS[id];
       if (!a) return null;
-      const rev = a.review?.[lang as "en" | "fr"];
+      const rev = a.review?.[lang] ?? a.review?.en;
       return (
         <div className="callout" style={{ display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
-          <div style={{ flex: 1, minWidth: 200 }}><strong>{a.name}</strong>{a.score && <> · {fr ? a.score.replace(".", ",") : a.score}/10</>}<br /><span style={{ color: "var(--muted)", fontSize: 14 }}>{a.price[lang as "en" | "fr"]}</span></div>
-          {rev && <Link href={rev} className="btn btn--ghost">{fr ? "Lire l’avis" : "Read the review"}</Link>}
-          {a.program && <AffiliateLink program={a.program as ProgramId} placement="appcard">{fr ? "Essayer" : "Try it"} →</AffiliateLink>}
+          <div style={{ flex: 1, minWidth: 200 }}><strong>{a.name}</strong>{a.score && <> · {dec ? a.score.replace(".", ",") : a.score}/10</>}<br /><span style={{ color: "var(--muted)", fontSize: 14 }}>{((a.price as Record<string, string>)[lang] ?? a.price.en)}</span></div>
+          {rev && <Link href={rev} className="btn btn--ghost">{tx("Read the review", "Lire l’avis")}</Link>}
+          {a.program && <AffiliateLink program={a.program as ProgramId} placement="appcard">{tx("Try it", "Essayer")} →</AffiliateLink>}
         </div>
       );
     },
 
     ContactForm: () => {
       const action = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT;
-      if (!action) return <div className="brief">{fr ? "Formulaire : définir NEXT_PUBLIC_CONTACT_ENDPOINT (ex. Formspree) dans Vercel." : "Form: set NEXT_PUBLIC_CONTACT_ENDPOINT (e.g. Formspree) in Vercel."}</div>;
+      if (!action) return <div className="brief">{tx("Form: set NEXT_PUBLIC_CONTACT_ENDPOINT (e.g. Formspree) in Vercel.", "Formulaire : définir NEXT_PUBLIC_CONTACT_ENDPOINT (ex. Formspree) dans Vercel.")}</div>;
       return (
         <form className="form" action={action} method="POST">
-          <label>{fr ? "Nom" : "Name"}<input name="name" required /></label>
+          <label>{tx("Name", "Nom")}<input name="name" required /></label>
           <label>Email<input name="email" type="email" required /></label>
-          <label>{fr ? "Objet" : "Subject"}<select name="subject"><option>{fr ? "Correction" : "Correction"}</option><option>{fr ? "Partenariat" : "Partnership"}</option><option>{fr ? "Autre" : "Other"}</option></select></label>
+          <label>{tx("Subject", "Objet")}<select name="subject"><option>{tx("Correction", "Correction")}</option><option>{tx("Partnership", "Partenariat")}</option><option>{tx("Other", "Autre")}</option></select></label>
           <label>Message<textarea name="message" rows={6} required /></label>
-          <button className="btn btn--primary" type="submit">{fr ? "Envoyer" : "Send"}</button>
+          <button className="btn btn--primary" type="submit">{tx("Send", "Envoyer")}</button>
         </form>
       );
     },
