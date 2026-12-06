@@ -434,3 +434,17 @@ figure.hero__media{margin:0}
     .prose>h2,.prose>.verdict,.prose>.tested,.prose>.shots,.prose>.band,.prose>.table-wrap,.prose>.tldr,.prose>.callout,.picks .pick,.plans .plan,.tiles .tile,.related .card,.faq details{animation:fadeUp linear both;animation-timeline:view();animation-range:entry 0% entry 38%}
   }
 }
+
+
+/* === Finitions mobile + avatar rédaction === */
+.author__img{background:var(--surface) url('/brand/favicon.svg') center/70% no-repeat;border-color:var(--line-2)}
+@media (max-width:900px){
+  .header__in{gap:10px}
+  .logo{gap:8px;min-width:0;flex:1 1 auto}
+  .logo__name{font-size:15px}
+  .burger{order:3;margin-left:0;flex:none;width:40px;height:40px}
+  .header__right{order:2;flex:none}
+  .lang{font-size:11px}
+  .lang a,.lang span{padding:6px 6px}
+}
+@media (max-width:400px){.logo__name{font-size:14px}.logo img{width:28px;height:28px}.lang a,.lang span{padding:5px 5px}}

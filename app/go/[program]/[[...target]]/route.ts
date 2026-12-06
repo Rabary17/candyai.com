@@ -8,6 +8,14 @@ import { PROGRAMS, buildAffiliateUrl, buildSubId, isProgramId } from "@/lib/affi
 
 export const dynamic = "force-dynamic"; // les variables d'env sont lues à chaque requête
 
+const OFFICIAL: Record<string, string> = {
+  "crushon-ai": "https://crushon.ai/",
+  "nomi-ai": "https://nomi.ai/",
+  dreamgf: "https://dreamgf.ai/",
+  replika: "https://replika.com/",
+  soulfun: "https://soulfun.ai/",
+};
+
 const HEADERS = {
   "X-Robots-Tag": "noindex, nofollow",
   "Cache-Control": "no-store",
@@ -33,6 +41,10 @@ export async function GET(
   // Journal de clic minimal (visible dans les logs Vercel). Remplaçable par Vercel Analytics / une base.
   console.log(JSON.stringify({ evt: "aff_click", program, target: target?.[0] ?? null, subId, ok: Boolean(dest) }));
 
+  if (!dest && OFFICIAL[program]) {
+    // Pas de lien affilié configuré : site officiel, pour que le bouton « Essayer » mène bien à l'appli.
+    return NextResponse.redirect(OFFICIAL[program], { status: 302, headers: HEADERS });
+  }
   if (!dest) {
     // Programme non configuré : on renvoie vers notre page d'avis plutôt qu'un lien cassé.
     return NextResponse.redirect(new URL((lang === "en" || lang === "fr" ? PROGRAMS[program].fallback[lang] : `/${lang}/`), req.url), { status: 302, headers: HEADERS });
