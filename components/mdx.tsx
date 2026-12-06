@@ -40,6 +40,20 @@ export function getMdxComponents(lang: Lang) {
   const tx = (en: string, frs: string) => (fr ? frs : (TX[lang as "es" | "de" | "it"]?.[en] ?? en));
   const dec = lang !== "en";
 
+  const scoreLabel = (n: number) => {
+    const L: Record<string, [string, string, string, string]> = {
+      fr: ["Excellent", "Très bon", "Bon", "Moyen"], en: ["Excellent", "Very good", "Good", "Fair"],
+      es: ["Excelente", "Muy bueno", "Bueno", "Regular"], de: ["Hervorragend", "Sehr gut", "Gut", "Mittel"], it: ["Eccellente", "Molto buono", "Buono", "Discreto"],
+    };
+    const l = L[lang] ?? L.en;
+    return n >= 8 ? l[0] : n >= 7 ? l[1] : n >= 6 ? l[2] : l[3];
+  };
+  const Stars = ({ n, small }: { n: number; small?: boolean }) => (
+    <span className={`stars${small ? " stars--sm" : ""}`} role="img" aria-label={`${n}/10`}>
+      ★★★★★<span style={{ width: `${Math.max(0, Math.min(10, n)) * 10}%` }}>★★★★★</span>
+    </span>
+  );
+
   const Section = ({ children, deep }: { children: ReactNode; deep?: boolean }) => (
     <div className={`block${deep ? " block--deep" : ""}`}>{children}</div>
   );
@@ -68,7 +82,7 @@ export function getMdxComponents(lang: Lang) {
           <div className="duel">
             {[p.a, p.b].map((s, i) => (
               <aside className="verdict" key={i}>
-                <div className="verdict__top"><div style={{ font: "800 22px var(--f-display)" }}>{s.name}</div>{s.score && <div className="score"><span>{rich(s.score)}<small>/10</small></span></div>}</div>
+                <div className="verdict__top"><div style={{ font: "800 22px var(--f-display)" }}>{s.name}</div>{s.score && <div className="score" style={{ ["--s" as string]: Number(String(s.score).replace(",", ".")) || 0 }}><span>{rich(s.score)}<small>/10</small></span></div>}</div>
                 {s.price && <div className="verdict__price">{rich(s.price)}</div>}
                 <div className="proscons"><ul>{s.pros.map((x, k) => <li className="p" key={k}>{rich(x)}</li>)}</ul><ul>{s.cons.map((x, k) => <li className="c" key={k}>{rich(x)}</li>)}</ul></div>
                 {(() => { const prog = s.program ?? (/candy/i.test(s.name) ? "candy-ai" : undefined); return prog && prog in PROGRAMS ? <AffiliateLink program={prog as ProgramId} placement={`duel-${i}`} className="btn btn--primary btn--block">{(tx("Try ", "Essayer ")) + PROGRAMS[prog as ProgramId].name} →</AffiliateLink> : null; })()}
@@ -79,7 +93,16 @@ export function getMdxComponents(lang: Lang) {
       }
       return (
         <aside className="verdict" aria-label="verdict">
-          <div className="verdict__top"><div><div className="eyebrow" style={{ color: "var(--muted)" }}>{t.score}</div></div><div className="score"><span>{p.score}<small>/10</small></span></div></div>
+          <div className="verdict__top">
+            <div className="scorecard">
+              <div className="score score--xl" style={{ ["--s" as string]: Number(p.score) || 0 }}><span>{dec ? String(p.score).replace(".", ",") : p.score}<small>/10</small></span></div>
+              <div className="scorecard__meta">
+                <div className="eyebrow">{t.score}</div>
+                <Stars n={Number(p.score) || 0} />
+                <div className="scorecard__label">{scoreLabel(Number(p.score) || 0)}</div>
+              </div>
+            </div>
+          </div>
           <div className="verdict__who">
             {p.bestFor && <div><b className="good">{t.bestFor} : </b>{rich(p.bestFor)}</div>}
             {p.skipIf && <div><b className="bad">{t.skipIf} : </b>{rich(p.skipIf)}</div>}
@@ -249,7 +272,7 @@ export function getMdxComponents(lang: Lang) {
       const rev = rev0 && !isUnpublishedRoute(rev0) ? rev0 : undefined;
       return (
         <div className="callout" style={{ display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
-          <div style={{ flex: 1, minWidth: 200 }}><strong>{a.name}</strong>{a.score && <> · {dec ? a.score.replace(".", ",") : a.score}/10</>}<br /><span style={{ color: "var(--muted)", fontSize: 14 }}>{((a.price as Record<string, string>)[lang] ?? a.price.en)}</span></div>
+          <div style={{ flex: 1, minWidth: 200 }}><strong>{a.name}</strong>{a.score && <> <span className="appscore">{dec ? a.score.replace(".", ",") : a.score}<small>/10</small></span> <Stars n={Number(a.score)} small /></>}<br /><span style={{ color: "var(--muted)", fontSize: 14 }}>{((a.price as Record<string, string>)[lang] ?? a.price.en)}</span></div>
           {rev && <Link href={rev} className="btn btn--ghost">{tx("Read the review", "Lire l’avis")}</Link>}
           {a.program && <AffiliateLink program={a.program as ProgramId} placement="appcard">{tx("Try it", "Essayer")} →</AffiliateLink>}
         </div>
