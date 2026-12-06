@@ -72,7 +72,7 @@ export async function DocPage({ lang, slug }: { lang: Lang; slug?: string[] }) {
         {bc.length > 1 && (
           <nav className="crumbs wrap" aria-label="breadcrumb"><ol>{bc.map((c, i) => <li key={c.url} aria-current={i === bc.length - 1 ? "page" : undefined}>{i === bc.length - 1 ? c.name : <Link href={c.url}>{c.name}</Link>}</li>)}</ol></nav>
         )}
-        <section className={`hero${f.image && !(f as any).imageWide ? "" : " hero--solo"}${(f as any).imageWide ? " hero--banner" : ""}`}>
+        <section className={`hero${d.front.template === "home" ? " hero--solo hero--cast" : `${f.image && !(f as any).imageWide ? "" : " hero--solo"}${(f as any).imageWide ? " hero--banner" : ""}`}`}>
           <div className="wrap hero__grid">
             <div className="hero__text">
               <h1>{f.h1}</h1>
@@ -81,12 +81,15 @@ export async function DocPage({ lang, slug }: { lang: Lang; slug?: string[] }) {
                 <div className="author"><span className="author__img" role="img" aria-label="author" /><span>{t.by} <a href={ABOUT[lang]}>{TEAM[lang]}</a> · {t.lastChecked} {f.updated}</span></div>
               )}
             </div>
-            {f.image && !(f as any).imageWide && (
+            {f.image && !(f as any).imageWide && d.front.template !== "home" && (
               <div className="hero__media"><Image src={f.image} alt={f.imageAlt || ""} width={960} height={640} priority sizes="(max-width: 900px) 100vw, 560px" /></div>
             )}
           </div>
-          {f.image && (f as any).imageWide && (
+          {f.image && (f as any).imageWide && d.front.template !== "home" && (
             <div className="wrap"><figure className="hero__banner"><Image src={f.image} alt={f.imageAlt || ""} width={1600} height={686} priority sizes="100vw" />{(f as any).imageCaption && <figcaption>{(f as any).imageCaption}</figcaption>}</figure></div>
+          )}
+          {d.front.template === "home" && (
+            <div className="wrap"><p className="hero__credits">{({ fr: "Personnages IA issus de nos tests : ", en: "AI characters from our tests: ", es: "Personajes IA de nuestras pruebas: ", de: "KI-Charaktere aus unseren Tests: ", it: "Personaggi IA dai nostri test: " } as Record<string, string>)[lang]}Candy AI · Secrets AI · SpicyChat · OurDream AI · DarLink · Joi</p></div>
           )}
         </section>
         <section className="section"><div className="wrap"><article className="prose">

@@ -360,3 +360,15 @@ figure.hero__media{margin:0}
 .logo__name{font-family:var(--f-logo,var(--f-display));font-weight:700}
 .logo__rated{color:var(--ember)}
 .score span{color:var(--gold)}
+
+
+/* --- Héros d'accueil : casting en fond, assombri, pan lent --- */
+.hero--cast{min-height:min(86vh,860px);display:flex;flex-direction:column;justify-content:center;background:linear-gradient(180deg,rgba(13,10,30,.86) 0%,rgba(20,15,45,.62) 45%,rgba(20,15,45,.78) 80%,var(--bg) 100%),url('/images/hero/hero-cast.webp') center bottom/auto 92% no-repeat,radial-gradient(900px 500px at 70% 20%,rgba(123,47,247,.35),transparent 70%),var(--bg-deep);animation:heroPan 46s ease-in-out infinite alternate}
+@keyframes heroPan{from{background-position:center bottom,12% bottom,70% 20%}to{background-position:center bottom,88% bottom,70% 20%}}
+@media (prefers-reduced-motion:reduce){.hero--cast{animation:none}}
+.hero--cast::before,.hero--cast::after{display:none}
+.hero--cast .hero__grid{padding-top:72px;padding-bottom:40px}
+.hero--cast h1{font-size:clamp(38px,5.2vw,64px);text-shadow:0 4px 30px rgba(0,0,0,.55)}
+.hero--cast .chapo{text-shadow:0 2px 18px rgba(0,0,0,.6);max-width:760px}
+.hero__credits{margin:0;padding-bottom:18px;font:500 12px/1.5 var(--f-mono);letter-spacing:.06em;color:rgba(255,255,255,.52);text-align:right}
+@media (max-width:700px){.hero--cast{min-height:68vh;background-size:auto 60%,cover;animation:none}.hero--cast{background:linear-gradient(180deg,rgba(13,10,30,.88) 0%,rgba(20,15,45,.7) 50%,var(--bg) 100%),url('/images/hero/hero-cast.webp') 65% bottom/auto 58% no-repeat,var(--bg-deep)}}
