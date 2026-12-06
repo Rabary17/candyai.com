@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { isUnpublishedRoute } from "@/lib/content";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -96,7 +97,7 @@ export function PostPage({ lang, slug }: { lang: Lang; slug: string }) {
           {p.image && <figure className="hero__media"><Image src={p.image} alt={p.imageAlt || ""} width={960} height={640} priority sizes="(max-width: 900px) 100vw, 560px" />
             {p.imageCredit && <figcaption className="muted" style={{ fontSize: 12, marginTop: 6 }}>{l.photo} : <a href={p.imageCredit.url} rel="nofollow noopener" target="_blank">{p.imageCredit.author}</a> / {p.imageCredit.source}</figcaption>}</figure>}
         </div></section>
-        <section className="section"><div className="wrap"><article className="prose post" dangerouslySetInnerHTML={{ __html: p.contentHtml }} /></div></section>
+        <section className="section"><div className="wrap"><article className="prose post" dangerouslySetInnerHTML={{ __html: p.contentHtml.replace(/<a\s+[^>]*href="(\/[^"]*)"[^>]*>([\s\S]*?)<\/a>/g, (m, href, txt) => (isUnpublishedRoute(href) ? txt : m)) }} /></div></section>
         {p.sources?.length ? <section className="section"><div className="wrap prose"><h2>{l.sources}</h2><ul>{p.sources.map((s) => <li key={s.url}><a href={s.url} rel="nofollow noopener" target="_blank">{s.titre}</a></li>)}</ul></div></section> : null}
         <section className="section"><div className="wrap"><div className="band"><div style={{ display: "flex", flexDirection: "column", gap: 14 }}><h2>{l.cta}</h2><p>{l.ctaText}</p></div><div className="band__actions"><AffiliateLink placement="blog-band" className="btn btn--dark btn--lg">{l.cta} →</AffiliateLink></div></div></div></section>
         {autres.length ? <section className="section"><div className="wrap"><div className="section__head"><span className="eyebrow">{l.more}</span></div><div className="related">{autres.map((x) => <Card key={x.slug} p={x} lang={lang} />)}</div></div></section> : null}
