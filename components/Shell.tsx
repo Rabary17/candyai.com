@@ -23,6 +23,8 @@ function alternatesMap() {
   return m;
 }
 
+const GUIDES_LABEL: Record<Lang, string> = { en: "Guides", fr: "Guides", es: "Guías", de: "Ratgeber", it: "Guide" };
+
 export function Shell({ lang, children }: { lang: Lang; children: ReactNode }) {
   const t = T[lang];
   return (
@@ -30,7 +32,7 @@ export function Shell({ lang, children }: { lang: Lang; children: ReactNode }) {
       <body>
         <JsonLd data={[{ "@context": "https://schema.org", "@type": "Organization", name: SITE_NAME, url: SITE_URL + "/", logo: SITE_URL + "/brand/logo.svg" }, { "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: SITE_URL + homeOf(lang), inLanguage: lang }]} />
         <AgeGate title={t.gateTitle} text={t.gateText} ok={t.gateOk} leave={t.gateLeave} />
-        <SiteHeader lang={lang} nav={t.nav.filter((n) => !isUnpublishedRoute(n.href))} tagline={t.tagline} cta={t.cta} alternates={alternatesMap()} />
+        <SiteHeader lang={lang} nav={t.nav.filter((n) => !isUnpublishedRoute(n.href))} tagline={t.tagline} cta={t.cta} guides={GUIDES_LABEL[lang]} alternates={alternatesMap()} />
         {children}
         <footer className="footer"><div className="wrap">
           <div className="footer__cols">{t.footer.map((c) => (

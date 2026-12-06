@@ -7,10 +7,11 @@ import { AffiliateLink } from "./AffiliateLink";
 type L = "en" | "fr" | "es" | "de" | "it";
 const LS: L[] = ["en", "fr", "es", "de", "it"];
 const HOME = (l: L) => (l === "en" ? "/" : `/${l}/`);
-type Props = { lang: L; nav: readonly { href: string; label: string }[]; tagline: string; cta: string; alternates: Record<string, Partial<Record<L, string>>> };
+type Props = { lang: L; nav: readonly { href: string; label: string }[]; tagline: string; cta: string; guides?: string; alternates: Record<string, Partial<Record<L, string>>> };
 
-export function SiteHeader({ lang, nav, tagline, cta, alternates }: Props) {
+export function SiteHeader({ lang, nav, tagline, cta, guides, alternates }: Props) {
   const [open, setOpen] = useState(false);
+  const [drop, setDrop] = useState(false);
   const path = usePathname() || "/";
   const alt = alternates[path] ?? {};
   return (
@@ -22,9 +23,26 @@ export function SiteHeader({ lang, nav, tagline, cta, alternates }: Props) {
         </Link>
         <button className="burger" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>☰</button>
         <nav className={`nav${open ? " is-open" : ""}`}>
-          {nav.map((n) => (
-            <Link key={n.href} href={n.href} aria-current={(n.href === HOME(lang) ? path === n.href : path.startsWith(n.href)) ? "page" : undefined} onClick={() => setOpen(false)}>{n.label}</Link>
-          ))}
+          {(() => {
+            const link = (n: { href: string; label: string }) => (
+              <Link key={n.href} href={n.href} aria-current={(n.href === HOME(lang) ? path === n.href : path.startsWith(n.href)) ? "page" : undefined} onClick={() => { setOpen(false); setDrop(false); }}>{n.label}</Link>
+            );
+            if (nav.length < 5) return nav.map(link);
+            const grouped = nav.slice(0, -2);
+            const top = nav.slice(-2);
+            const active = grouped.some((n) => path.startsWith(n.href));
+            return (
+              <>
+                <div className={`nav__drop${drop ? " is-open" : ""}`}>
+                  <button type="button" aria-expanded={drop} aria-haspopup="true" className={active ? "is-active" : undefined} onClick={() => setDrop(!drop)}>
+                    {guides ?? "Guides"} <span className="nav__caret" aria-hidden>▾</span>
+                  </button>
+                  <div className="nav__menu">{grouped.map(link)}</div>
+                </div>
+                {top.map(link)}
+              </>
+            );
+          })()}
         </nav>
         <div className="header__right">
           <div className="lang">

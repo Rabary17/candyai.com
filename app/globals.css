@@ -56,6 +56,16 @@ mark.todo{background:transparent;color:var(--lilac);border:1px dashed var(--lila
 .nav a{color:var(--muted)}
 .nav a:hover,.nav a[aria-current]{color:var(--text);text-decoration:none}
 .header__right{display:flex;align-items:center;gap:14px}
+.nav__drop{position:relative}
+.nav__drop>button{display:inline-flex;align-items:center;gap:6px;background:none;border:none;padding:0;cursor:pointer;font:500 15px var(--f-body);color:var(--muted)}
+.nav__drop>button:hover,.nav__drop>button.is-active,.nav__drop.is-open>button{color:var(--text)}
+.nav__caret{font-size:11px;transition:transform .15s}
+.nav__drop.is-open .nav__caret{transform:rotate(180deg)}
+.nav__menu{position:absolute;top:calc(100% + 12px);left:-14px;min-width:240px;display:none;flex-direction:column;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:0 24px 60px rgba(0,0,0,.5);z-index:40}
+.nav__drop:hover .nav__menu,.nav__drop:focus-within .nav__menu,.nav__drop.is-open .nav__menu{display:flex}
+.nav__menu::before{content:"";position:absolute;top:-12px;left:0;right:0;height:12px}
+.nav__menu a{padding:11px 14px;border-radius:9px}
+.nav__menu a:hover,.nav__menu a[aria-current]{background:var(--surface-2);color:var(--text)}
 .lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;font:500 12px var(--f-mono)}
 .lang a,.lang span{padding:6px 9px;color:var(--muted)}
 .lang span{background:var(--surface-2);color:var(--text)}
@@ -64,6 +74,14 @@ mark.todo{background:transparent;color:var(--lilac);border:1px dashed var(--lila
   .nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 24px 16px}
   .nav.is-open{display:flex}
   .nav a{padding:12px 0;border-bottom:1px solid var(--surface-2)}
+  .logo__name{font-size:17px;white-space:nowrap}
+  .logo__tag{display:none}
+  .logo img{width:32px;height:32px}
+  .nav__drop>button{display:none}
+  .nav__drop{position:static}
+  .nav__menu{display:flex;position:static;background:none;border:none;box-shadow:none;padding:0;min-width:0}
+  .nav__menu::before{display:none}
+  .nav__menu a{padding:12px 0;border-radius:0;border-bottom:1px solid var(--surface-2)}
   .burger{display:block;margin-left:auto}
   .header__right .btn{display:none}
 }
