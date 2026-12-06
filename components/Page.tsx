@@ -78,7 +78,7 @@ export async function DocPage({ lang, slug }: { lang: Lang; slug?: string[] }) {
               <h1>{f.h1}</h1>
               {f.lede && <p className="chapo"><strong><em>{f.lede}</em></strong></p>}
               {f.template !== "page" && (
-                <div className="author"><span className="author__img" role="img" aria-label="author" /><span>{t.by} <a href={ABOUT[lang]}>{TEAM[lang]}</a> · {t.lastChecked} {f.updated}</span></div>
+                <div className="author"><span className="author__img" role="img" aria-label="author" /><span>{t.by} <a href={ABOUT[lang]}>{TEAM[lang]}</a> · {t.lastChecked} {f.updated ? new Date(f.updated + "T00:00:00Z").toLocaleDateString(lang, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) : ""}</span></div>
               )}
             </div>
             {f.image && !(f as any).imageWide && d.front.template !== "home" && (
@@ -89,7 +89,7 @@ export async function DocPage({ lang, slug }: { lang: Lang; slug?: string[] }) {
             <div className="wrap"><figure className="hero__banner"><Image src={f.image} alt={f.imageAlt || ""} width={1600} height={686} priority sizes="100vw" />{(f as any).imageCaption && <figcaption>{(f as any).imageCaption}</figcaption>}</figure></div>
           )}
           {d.front.template === "home" && (
-            <div className="wrap"><p className="hero__credits">{({ fr: "Personnages IA issus de nos tests : ", en: "AI characters from our tests: ", es: "Personajes IA de nuestras pruebas: ", de: "KI-Charaktere aus unseren Tests: ", it: "Personaggi IA dai nostri test: " } as Record<string, string>)[lang]}Candy AI · Secrets AI · SpicyChat · OurDream AI · DarLink · Joi</p></div>
+            <div className="wrap"><p className="hero__credits">{({ fr: "Personnages IA issus de nos tests : ", en: "AI characters from our tests: ", es: "Personajes IA de nuestras pruebas: ", de: "KI-Charaktere aus unseren Tests: ", it: "Personaggi IA dai nostri test: " } as Record<string, string>)[lang]}Candy AI · Secrets AI · Joi</p></div>
           )}
         </section>
         <section className="section"><div className="wrap"><article className="prose">
