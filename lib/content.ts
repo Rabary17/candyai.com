@@ -17,6 +17,7 @@ export type Front = {
   schema?: string[];
   updated?: string;
   readNext?: string[];
+  publishAt?: string; // publication programmée : la page n'existe qu'à partir de cette date (UTC)
 };
 
 export type Doc = { lang: Lang; route: string; slug: string[]; file: string; front: Front; body: string; hasTodo: boolean };
@@ -39,9 +40,15 @@ export function routeOf(lang: Lang, slug: string[]) {
   return lang === "en" ? p : `${prefix(lang)}${p}`;
 }
 
-let cache: Doc[] | null = null;
-export function allDocs(): Doc[] {
-  if (cache) return cache;
+const TODAY = new Date().toISOString().slice(0, 10);
+export function isLive(front: Front) {
+  return !front.publishAt || front.publishAt <= TODAY;
+}
+
+let cacheFull: Doc[] | null = null;
+/** Toutes les pages, y compris celles dont la publication est programmée plus tard. */
+export function allDocsFull(): Doc[] {
+  if (cacheFull) return cacheFull;
   const docs: Doc[] = [];
   for (const lang of LANGS as readonly Lang[]) {
     if (!fs.existsSync(path.join(ROOT, lang))) continue;
@@ -52,8 +59,24 @@ export function allDocs(): Doc[] {
       docs.push({ lang, slug, file, route: routeOf(lang, slug), front: data as Front, body: content, hasTodo: content.includes("<Todo") });
     }
   }
-  cache = docs;
+  cacheFull = docs;
   return docs;
+}
+
+let cache: Doc[] | null = null;
+/** Pages publiées à la date du build (sitemap, llms.txt, hreflang, routes, maillage). */
+export function allDocs(): Doc[] {
+  if (cache) return cache;
+  cache = allDocsFull().filter((d) => isLive(d.front));
+  return cache;
+}
+
+/** true si la route existe dans le contenu mais n'est pas encore publiée (lien interne à neutraliser). */
+export function isUnpublishedRoute(href: string): boolean {
+  const route = (href.split(/[#?]/)[0].endsWith("/") ? href : href + "/").split(/[#?]/)[0];
+  const full = allDocsFull().some((d) => d.route === route);
+  if (!full) return false;
+  return !allDocs().some((d) => d.route === route);
 }
 
 export function getDoc(lang: Lang, slug: string[] = []) {

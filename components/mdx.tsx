@@ -7,7 +7,7 @@ import { Todo, rich } from "./Rich";
 import { TABLES } from "@/data/tables";
 import { APPS } from "@/data/apps";
 import prices from "@/data/prices.json";
-import { byRoute } from "@/lib/content";
+import { byRoute, isUnpublishedRoute } from "@/lib/content";
 import { T, type Lang } from "@/lib/site";
 import { PROGRAMS, type ProgramId } from "@/lib/affiliates";
 
@@ -47,7 +47,9 @@ export function getMdxComponents(lang: Lang) {
   return {
     Todo,
     a: ({ href = "", children }: { href?: string; children: ReactNode }) =>
-      href.startsWith("/") ? <Link href={href}>{children}</Link> : <a href={href} rel="nofollow noopener" target="_blank">{children}</a>,
+      href.startsWith("/")
+        ? (isUnpublishedRoute(href) ? <span>{children}</span> : <Link href={href}>{children}</Link>)
+        : <a href={href} rel="nofollow noopener" target="_blank">{children}</a>,
     table: (p: { children: ReactNode }) => <div className="table-wrap"><table>{p.children}</table></div>,
     blockquote: (p: { children: ReactNode }) => <div className="callout callout--answer">{p.children}</div>,
     AffiliateLink,
@@ -205,7 +207,8 @@ export function getMdxComponents(lang: Lang) {
     AppReview: ({ id }: { id: string }) => {
       const a = APPS[id];
       if (!a) return null;
-      const rev = a.review?.[lang] ?? a.review?.en;
+      const rev0 = a.review?.[lang] ?? a.review?.en;
+      const rev = rev0 && !isUnpublishedRoute(rev0) ? rev0 : undefined;
       return (
         <div className="callout" style={{ display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
           <div style={{ flex: 1, minWidth: 200 }}><strong>{a.name}</strong>{a.score && <> · {dec ? a.score.replace(".", ",") : a.score}/10</>}<br /><span style={{ color: "var(--muted)", fontSize: 14 }}>{((a.price as Record<string, string>)[lang] ?? a.price.en)}</span></div>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
-import { allDocs, translationsOf } from "@/lib/content";
+import { allDocs, translationsOf, isUnpublishedRoute } from "@/lib/content";
 import { getAllPosts, postUrl } from "@/lib/posts";
 import { SITE_URL, SITE_NAME, T, homeOf, type Lang } from "@/lib/site";
 import { AgeGate } from "./AgeGate";
@@ -29,11 +29,11 @@ export function Shell({ lang, children }: { lang: Lang; children: ReactNode }) {
       <body>
         <JsonLd data={[{ "@context": "https://schema.org", "@type": "Organization", name: SITE_NAME, url: SITE_URL + "/", logo: SITE_URL + "/brand/logo.svg" }, { "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: SITE_URL + homeOf(lang), inLanguage: lang }]} />
         <AgeGate title={t.gateTitle} text={t.gateText} ok={t.gateOk} leave={t.gateLeave} />
-        <SiteHeader lang={lang} nav={t.nav} tagline={t.tagline} cta={t.cta} alternates={alternatesMap()} />
+        <SiteHeader lang={lang} nav={t.nav.filter((n) => !isUnpublishedRoute(n.href))} tagline={t.tagline} cta={t.cta} alternates={alternatesMap()} />
         {children}
         <footer className="footer"><div className="wrap">
           <div className="footer__cols">{t.footer.map((c) => (
-            <div className="footer__col" key={c.title}><span className="footer__title">{c.title}</span>{c.links.map(([h, l]) => <Link key={h} href={h}>{l}</Link>)}</div>
+            <div className="footer__col" key={c.title}><span className="footer__title">{c.title}</span>{c.links.filter(([h]) => !isUnpublishedRoute(h)).map(([h, l]) => <Link key={h} href={h}>{l}</Link>)}</div>
           ))}</div>
           <div className="footer__bottom"><span><span className="badge18">18+</span>{t.footerNote}</span><span>© {new Date().getFullYear()} {SITE_NAME}</span></div>
         </div></footer>

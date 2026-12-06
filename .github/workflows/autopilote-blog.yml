@@ -15,7 +15,7 @@ on:
     # 1 publication tous les 2 jours, 8 horaires différents (cycle de 16 jours).
     # Minute 11 = article EN, minute 41 = article FR (voir étape « Lancer le pipeline »).
     # 06:11 → 09:41 UTC = 09:11 → 12:41 à Antananarivo.
-    # Programme limité à 3 mois : s'arrête après le 2027-03-06 (variable FIN_PROGRAMME).
+    # Programme : démarre après la publication des 145 pages (2027-03-08) et dure 3 mois (fin 2027-06-06).
     - cron: "11 6 1-31/16 * *"
     - cron: "41 7 3-31/16 * *"
     - cron: "11 8 5-31/16 * *"
@@ -73,10 +73,12 @@ jobs:
         run: |
           # Planifié : une seule langue par run. Minute 11 = EN, minute 41 = FR (déterministe).
           # Fin du programme de 3 mois : ne publie plus après cette date (relancer en la changeant).
-          FIN_PROGRAMME="20270306"
+          DEBUT_PROGRAMME="20270308"
+          FIN_PROGRAMME="20270606"
           if [ "${{ github.event_name }}" = "schedule" ]; then
-            if [ "$(date -u +%Y%m%d)" -gt "$FIN_PROGRAMME" ]; then
-              echo "Programme de publication terminé (fin: $FIN_PROGRAMME). Run ignoré."
+            J="$(date -u +%Y%m%d)"
+            if [ "$J" -lt "$DEBUT_PROGRAMME" ] || [ "$J" -gt "$FIN_PROGRAMME" ]; then
+              echo "Hors programme blog ($DEBUT_PROGRAMME -> $FIN_PROGRAMME). Run ignoré."
               exit 0
             fi
             case "${{ github.event.schedule }}" in
