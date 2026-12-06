@@ -40,7 +40,7 @@ export function routeOf(lang: Lang, slug: string[]) {
   return lang === "en" ? p : `${prefix(lang)}${p}`;
 }
 
-const TODAY = new Date().toISOString().slice(0, 10);
+const TODAY = process.env.FAKE_TODAY ?? new Date().toISOString().slice(0, 10);
 export function isLive(front: Front) {
   return !front.publishAt || front.publishAt <= TODAY;
 }

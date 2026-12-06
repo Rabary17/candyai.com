@@ -133,6 +133,36 @@ export function getMdxComponents(lang: Lang) {
       </aside>
     ),
 
+
+    Shots: (p: { program?: string; items: { src: string; alt: string; caption?: string }[]; cta?: string }) => {
+      const prog = p.program && p.program in PROGRAMS ? (p.program as ProgramId) : undefined;
+      return (
+        <div className="shots">
+          <div className="shots__grid">
+            {p.items.map((f, i) => {
+              const fig = (
+                <figure>
+                  <img src={f.src} alt={f.alt} loading="lazy" decoding="async" />
+                  <span className="shots__chip">{tx("See more", "Voir plus")} &rarr;</span>
+                  {f.caption && <figcaption>{rich(f.caption)}</figcaption>}
+                </figure>
+              );
+              return prog ? (
+                <AffiliateLink key={i} program={prog} placement={`shots-${i}`} className="shots__link">{fig}</AffiliateLink>
+              ) : (
+                <div key={i} className="shots__link">{fig}</div>
+              );
+            })}
+          </div>
+          {prog && (
+            <AffiliateLink program={prog} placement="shots-cta" className="btn btn--primary btn--lg btn--block">
+              {p.cta ?? (tx("Try ", "Essayer ")) + PROGRAMS[prog].name} &rarr;
+            </AffiliateLink>
+          )}
+        </div>
+      );
+    },
+
     PriceCards: () => (
       <div>
         <div className="plans">
@@ -172,9 +202,17 @@ export function getMdxComponents(lang: Lang) {
     },
 
     QuickPicks: ({ items }: { items: { label: string; app: string; reason?: string }[] }) => (
-      <div className="picks">{items.map((it, i) => (
-        <div className="pick" key={i}><span className="pick__label">{it.label}</span><span className="pick__name">{rich(it.app)}</span>{it.reason && <span className="muted" style={{ fontSize: 14 }}>{rich(it.reason)}</span>}</div>
-      ))}</div>
+      <div className="picks">{items.map((it, i) => {
+        const prog = Object.keys(PROGRAMS).find((k) => PROGRAMS[k as ProgramId].name.toLowerCase() === it.app.replace(/\*/g, "").trim().toLowerCase()) as ProgramId | undefined;
+        return (
+          <div className="pick" key={i}>
+            <span className="pick__label">{it.label}</span>
+            <span className="pick__name">{rich(it.app)}</span>
+            {it.reason && <span className="muted" style={{ fontSize: 14 }}>{rich(it.reason)}</span>}
+            {prog && <AffiliateLink program={prog} placement={`pick-${i}`} className="btn btn--primary pick__cta">{tx("Try it", "Tester")} &rarr;</AffiliateLink>}
+          </div>
+        );
+      })}</div>
     ),
 
     SafetyTiles: ({ items }: { items: { label: string; status: "good" | "warn" | "bad"; text: string }[] }) => (
