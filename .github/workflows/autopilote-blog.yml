@@ -12,12 +12,18 @@ name: Autopilote blog
 
 on:
   schedule:
-    # 1 publication tous les 2 jours, heure décalée de +30 min à chaque fois (cycle de 8 jours)
-    # 06:11, 06:41, 07:11, 07:41 UTC = 09:11 → 10:41 à Antananarivo
-    - cron: "11 6 1-31/8 * *"
-    - cron: "41 6 3-31/8 * *"
-    - cron: "11 7 5-31/8 * *"
-    - cron: "41 7 7-31/8 * *"
+    # 1 publication tous les 2 jours, 8 horaires différents (cycle de 16 jours).
+    # Minute 11 = article EN, minute 41 = article FR (voir étape « Lancer le pipeline »).
+    # 06:11 → 09:41 UTC = 09:11 → 12:41 à Antananarivo.
+    # Programme limité à 3 mois : s'arrête après le 2027-03-06 (variable FIN_PROGRAMME).
+    - cron: "11 6 1-31/16 * *"
+    - cron: "41 7 3-31/16 * *"
+    - cron: "11 8 5-31/16 * *"
+    - cron: "41 6 7-31/16 * *"
+    - cron: "11 9 9-31/16 * *"
+    - cron: "41 8 11-31/16 * *"
+    - cron: "11 7 13-31/16 * *"
+    - cron: "41 9 15-31/16 * *"
   workflow_dispatch:
     inputs:
       en:
@@ -65,9 +71,18 @@ jobs:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: |
-          # Planifié : une seule langue par run, EN et FR en alternance.
+          # Planifié : une seule langue par run. Minute 11 = EN, minute 41 = FR (déterministe).
+          # Fin du programme de 3 mois : ne publie plus après cette date (relancer en la changeant).
+          FIN_PROGRAMME="20270306"
           if [ "${{ github.event_name }}" = "schedule" ]; then
-            if [ $(( ${{ github.run_number }} % 2 )) -eq 0 ]; then EN=1; FR=0; else EN=0; FR=1; fi
+            if [ "$(date -u +%Y%m%d)" -gt "$FIN_PROGRAMME" ]; then
+              echo "Programme de publication terminé (fin: $FIN_PROGRAMME). Run ignoré."
+              exit 0
+            fi
+            case "${{ github.event.schedule }}" in
+              "11 "*) EN=1; FR=0 ;;
+              *)      EN=0; FR=1 ;;
+            esac
           else
             EN="${{ github.event.inputs.en || '1' }}"
             FR="${{ github.event.inputs.fr || '1' }}"
