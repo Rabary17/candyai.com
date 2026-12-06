@@ -448,3 +448,39 @@ figure.hero__media{margin:0}
   .lang a,.lang span{padding:6px 6px}
 }
 @media (max-width:400px){.logo__name{font-size:14px}.logo img{width:28px;height:28px}.lang a,.lang span{padding:5px 5px}}
+
+/* Avis d'utilisateurs (Trustpilot, Google Play) */
+.ureviews{margin:34px 0;padding:26px 24px 24px;border-radius:18px;background:linear-gradient(160deg,rgba(255,197,61,.09),rgba(123,47,247,.08)),var(--card,#14121c);border:1px solid rgba(255,197,61,.28)}
+.ureviews__head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px}
+.ureviews__badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--gold);color:#140F2D;font:700 13px var(--f-body);letter-spacing:.02em}
+.ureviews__date{font-size:13px;opacity:.7}
+.ureviews__title{margin:4px 0 16px;font-size:clamp(20px,2.6vw,26px)}
+.ureviews__sources{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.ureviews__src{padding:16px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
+.ureviews__top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:10px}
+.ureviews__platform{font:700 14px var(--f-body);text-transform:uppercase;letter-spacing:.08em;opacity:.8}
+.ureviews__score b{font:800 44px/1 var(--f-display,var(--f-body));color:var(--gold)}
+.ureviews__src--mid .ureviews__score b{color:#ffb155}
+.ureviews__src--bad .ureviews__score b{color:#ff6b6b}
+.ureviews__src--good .ureviews__score b{color:#3ddc97}
+.ureviews__score i{font-style:normal;font-size:16px;opacity:.6;margin-left:2px}
+.ureviews__score em{display:block;font-style:normal;font-size:12px;opacity:.7;text-align:right}
+.ureviews__off{padding:5px 10px;border-radius:8px;background:rgba(255,107,107,.15);color:#ff8f8f;font:700 13px var(--f-body)}
+.ureviews__bars{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:5px}
+.ureviews__bars li{display:grid;grid-template-columns:30px 1fr 38px;align-items:center;gap:8px;font-size:12px;margin:0;padding:0}
+.ureviews__bars li::before{content:none}
+.ureviews__bars div{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.ureviews__bars b{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--ember),var(--gold))}
+.ureviews__bars em{font-style:normal;opacity:.7;text-align:right}
+.ureviews__note{margin:8px 0 0;font-size:13px;line-height:1.5;opacity:.82}
+.ureviews__shot{margin:12px 0 0}
+.ureviews__shot img{display:block;width:100%;max-width:440px;height:auto;border-radius:10px;background:#fff}
+.ureviews__shot figcaption{margin-top:6px;font-size:12px;opacity:.7}
+.ureviews__themes{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:18px}
+.ureviews__col h4{margin:0 0 8px;font-size:15px}
+.ureviews__col ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.ureviews__col li{position:relative;margin:0;padding:0 0 0 24px;font-size:15px;line-height:1.45}
+.ureviews__col li::before{content:"\2713";position:absolute;left:0;top:0;font-weight:700;color:#3ddc97;background:none;width:auto;height:auto}
+.ureviews__col--neg li::before{content:"\2715";color:#ff6b6b}
+.ureviews__method{margin:16px 0 14px;font-size:12.5px;line-height:1.5;opacity:.65}
+@media (max-width:640px){.ureviews{padding:20px 16px}.ureviews__score b{font-size:38px}}

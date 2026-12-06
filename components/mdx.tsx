@@ -6,6 +6,7 @@ import { PriceCalculator } from "./PriceCalculator";
 import { Todo, rich } from "./Rich";
 import { TABLES } from "@/data/tables";
 import { APPS } from "@/data/apps";
+import { REVIEWS, THEMES, RV_LABELS, REVIEWS_CHECKED } from "@/data/reviews";
 import prices from "@/data/prices.json";
 import { byRoute, isUnpublishedRoute } from "@/lib/content";
 import { T, type Lang } from "@/lib/site";
@@ -114,6 +115,73 @@ export function getMdxComponents(lang: Lang) {
       );
     },
 
+
+    UserReviews: (p: { app: string }) => {
+      const r = REVIEWS[p.app];
+      if (!r) return null;
+      const L = (k: string) => RV_LABELS[k][lang as "en"] ?? RV_LABELS[k].en;
+      const name = APPS[p.app]?.name ?? (p.app in PROGRAMS ? PROGRAMS[p.app as ProgramId].name : p.app);
+      const date = new Date(REVIEWS_CHECKED).toLocaleDateString(lang, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+      const tone = (n: number) => (n >= 4 ? "good" : n >= 3 ? "mid" : "bad");
+      const prog = APPS[p.app]?.program ?? p.app;
+      return (
+        <aside className="ureviews" aria-label="user reviews">
+          <div className="ureviews__head">
+            <span className="ureviews__badge">&#9733; {L("badge")}</span>
+            <span className="ureviews__date">{L("checked")} {date}</span>
+          </div>
+          <h3 className="ureviews__title">{L("title")} {name}</h3>
+          <div className="ureviews__sources">
+            {r.sources.map((s, i) => {
+              const tot = s.dist ? s.dist.reduce((a, b) => a + b, 0) : 0;
+              return (
+                <div key={i} className={`ureviews__src ureviews__src--${s.status === "removed" ? "off" : tone(s.score ?? 0)}`}>
+                  <div className="ureviews__top">
+                    <span className="ureviews__platform">{s.platform}</span>
+                    {s.status === "ok" ? (
+                      <span className="ureviews__score"><b>{s.score!.toFixed(1)}</b><i>/5</i><em>{s.count} {L("reviews")}</em></span>
+                    ) : (
+                      <span className="ureviews__off">{L("removedTag")}</span>
+                    )}
+                  </div>
+                  {s.dist && (
+                    <ul className="ureviews__bars">
+                      {s.dist.map((n, j) => (
+                        <li key={j}><span>{5 - j}&#9733;</span><div><b style={{ width: `${tot ? Math.round((n / tot) * 100) : 0}%` }} /></div><em>{tot ? Math.round((n / tot) * 100) : 0}%</em></li>
+                      ))}
+                    </ul>
+                  )}
+                  {s.status === "removed" && <p className="ureviews__note">{L("removed")}</p>}
+                  {s.note && <p className="ureviews__note">{s.note[lang as "en"] ?? s.note.en}</p>}
+                  {s.img && (
+                    <figure className="ureviews__shot">
+                      <img src={s.img} alt={`${L("shot")} ${name} - ${s.platform}`} loading="lazy" decoding="async" />
+                      <figcaption>{L("shot")} &middot; {s.platform} &middot; <a href={s.url} target="_blank" rel="nofollow noopener noreferrer">{L("source")}</a></figcaption>
+                    </figure>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+          {(r.pos.length > 0 || r.neg.length > 0) && (
+            <div className="ureviews__themes">
+              {r.pos.length > 0 && (
+                <div className="ureviews__col ureviews__col--pos"><h4>{L("like")}</h4><ul>{r.pos.map((k) => <li key={k}>{THEMES[k][lang as "en"] ?? THEMES[k].en}</li>)}</ul></div>
+              )}
+              {r.neg.length > 0 && (
+                <div className="ureviews__col ureviews__col--neg"><h4>{L("dislike")}</h4><ul>{r.neg.map((k) => <li key={k}>{THEMES[k][lang as "en"] ?? THEMES[k].en}</li>)}</ul></div>
+              )}
+            </div>
+          )}
+          <p className="ureviews__method">{L("method")}</p>
+          {prog in PROGRAMS && (
+            <AffiliateLink program={prog as ProgramId} placement="ureviews" className="btn btn--primary btn--lg btn--block">
+              {L("cta")} {name} &rarr;
+            </AffiliateLink>
+          )}
+        </aside>
+      );
+    },
 
     Tested: (p: {
       date: string;
