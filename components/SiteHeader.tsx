@@ -18,7 +18,7 @@ export function SiteHeader({ lang, nav, tagline, cta, guides, alternates }: Prop
     <header className="header">
       <div className="wrap header__in">
         <Link className="logo" href={HOME(lang)} aria-label="AI Girlfriend Rated">
-          <img src="/brand/favicon.svg" width={40} height={40} alt="" />
+          <img src="/brand/favicon.svg" width={40} height={40} alt="AI Girlfriend Rated logo" />
           <span><span className="logo__name">AI Girlfriend <span className="logo__rated">Rated</span></span><span className="logo__tag">{tagline}</span></span>
         </Link>
         <button className="burger" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>☰</button>

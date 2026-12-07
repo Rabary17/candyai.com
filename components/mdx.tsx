@@ -449,7 +449,7 @@ export function ReadNextGrid({ items, lang }: { items: string[]; lang: Lang }) {
       if (!d) return null;
       return (
         <Link className="card" href={r} key={r}>
-          {d.front.image ? <Image src={d.front.image} alt="" width={400} height={225} style={{ width: "100%", height: "auto", aspectRatio: "16/9", objectFit: "cover", borderRadius: 12 }} /> : <div className="ph" />}
+          {d.front.image ? <Image src={d.front.image} alt={d.front.imageAlt || d.front.h1} width={400} height={225} style={{ width: "100%", height: "auto", aspectRatio: "16/9", objectFit: "cover", borderRadius: 12 }} /> : <div className="ph" />}
           <span className="card__title">{d.front.h1}</span><span className="card__more">{t.read}</span>
         </Link>
       );

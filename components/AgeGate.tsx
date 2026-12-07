@@ -13,7 +13,7 @@ export function AgeGate({ title, text, ok, leave }: { title: string; text: strin
   return (
     <div className="agegate is-open" role="dialog" aria-modal="true" aria-labelledby="gate-t">
       <div className="agegate__card">
-        <img src="/brand/favicon.svg" width={56} height={56} alt="" />
+        <img src="/brand/favicon.svg" width={56} height={56} alt="AI Girlfriend Rated logo" />
         <div className="agegate__title" id="gate-t">{title}</div>
         <p className="muted">{text}</p>
         <div className="agegate__actions">
