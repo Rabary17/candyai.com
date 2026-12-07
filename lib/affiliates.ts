@@ -93,7 +93,7 @@ export const PROGRAMS: Record<ProgramId, Program> = {
   },
   "dreamgf": {
     name: "DreamGF",
-    url: env("AFF_DREAMGF_URL") ?? "https://t.vlmai-5.com/428338/9057?aff_sub5=SF_006OG000004lmDN", // CrakRevenue Revshare Lifetime 35 % (offre 9057)
+    url: env("AFF_DREAMGF_URL"), // Offre CrakRevenue 9057 : le lien https://t.vlmai-5.com/428338/9057 renvoie une page blanche (test du 7 déc. 2026). À renseigner dans AFF_DREAMGF_URL une fois l'offre approuvée.
     subParam: env("AFF_DREAMGF_SUB_PARAM") ?? "aff_sub",
     fallback: { en: "/ai-girlfriend/", fr: "/fr/petite-amie-ia/" },
   },

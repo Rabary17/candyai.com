@@ -14,6 +14,11 @@ const OFFICIAL: Record<string, string> = {
   dreamgf: "https://dreamgf.ai/",
   replika: "https://replika.com/",
   soulfun: "https://soulfun.ai/",
+  "nectar-ai": "https://nectar.ai/",
+  "dittin-ai": "https://dittin.ai/",
+  "seduced-ai": "https://seduced.ai/",
+  "romantic-ai": "https://romanticai.com/",
+  "xotic-ai": "https://xotic.ai/",
 };
 
 const HEADERS = {
