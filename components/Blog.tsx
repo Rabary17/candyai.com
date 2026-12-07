@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { getAllPosts, getPost, postUrl, blogBase, type Post } from "@/lib/posts";
 import { SITE_URL, SITE_NAME, T, type Lang } from "@/lib/site";
 import { JsonLd } from "./JsonLd";
+import { orgRef, SITE_ID } from "@/lib/jsonld";
 import { AffiliateLink } from "./AffiliateLink";
 
 const L = {
@@ -43,6 +44,14 @@ export function BlogIndex({ lang }: { lang: Lang }) {
   const posts = getAllPosts(lang);
   return (
     <main>
+      <JsonLd data={[
+        { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+          { "@type": "ListItem", position: 1, name: T[lang].home, item: SITE_URL + (lang === "fr" ? "/fr/" : "/") },
+          { "@type": "ListItem", position: 2, name: l.blog, item: SITE_URL + blogBase(lang) },
+        ] },
+        { "@context": "https://schema.org", "@type": "Blog", "@id": SITE_URL + blogBase(lang) + "#main", url: SITE_URL + blogBase(lang), name: l.h1, description: l.lede, inLanguage: lang, isPartOf: { "@id": SITE_ID }, publisher: orgRef,
+          blogPost: posts.slice(0, 20).map((p) => ({ "@type": "BlogPosting", headline: p.title, url: SITE_URL + postUrl(p), datePublished: p.date })) },
+      ]} />
       <nav className="crumbs wrap" aria-label="breadcrumb"><ol><li><Link href={lang === "fr" ? "/fr/" : "/"}>{T[lang].home}</Link></li><li aria-current="page">{l.blog}</li></ol></nav>
       <section className="hero hero--solo"><div className="wrap hero__grid"><div className="hero__text"><h1>{l.h1}</h1><p className="chapo">{l.lede}</p></div></div></section>
       <section className="section"><div className="wrap">{posts.length ? <div className="related related--blog">{posts.map((p) => <Card key={p.slug} p={p} lang={lang} />)}</div> : <p className="muted">{l.empty}</p>}</div></section>
@@ -79,7 +88,7 @@ export function PostPage({ lang, slug }: { lang: Lang; slug: string }) {
       { "@type": "ListItem", position: 3, name: p.title, item: SITE_URL + postUrl(p) },
     ] },
     { "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, description: p.description, inLanguage: lang, datePublished: p.date, dateModified: p.updated || p.date,
-      image: p.image, mainEntityOfPage: SITE_URL + postUrl(p), author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL + "/" }, publisher: { "@type": "Organization", name: SITE_NAME, logo: { "@type": "ImageObject", url: SITE_URL + "/brand/logo.svg" } } },
+      image: p.image ? (p.image.startsWith("http") ? p.image : SITE_URL + p.image) : undefined, mainEntityOfPage: SITE_URL + postUrl(p), author: orgRef, publisher: orgRef, isPartOf: { "@id": SITE_ID } },
   ];
   if (p.faq.length) schema.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: p.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) });
   return (

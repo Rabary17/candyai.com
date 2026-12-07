@@ -9,6 +9,7 @@ import { SiteHeader } from "./SiteHeader";
 import { StickyCta } from "./StickyCta";
 import { Analytics } from "./Analytics";
 import { JsonLd } from "./JsonLd";
+import { organizationLd, websiteLd } from "@/lib/jsonld";
 
 const display = Bricolage_Grotesque({ subsets: ["latin"], weight: ["500", "700", "800"], variable: "--font-display", display: "swap" });
 const body = Geist({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-body", display: "swap" });
@@ -30,7 +31,7 @@ export function Shell({ lang, children }: { lang: Lang; children: ReactNode }) {
   return (
     <html lang={lang} className={`${display.variable} ${body.variable} ${mono.variable} ${logoFont.variable}`}>
       <body>
-        <JsonLd data={[{ "@context": "https://schema.org", "@type": "Organization", name: SITE_NAME, url: SITE_URL + "/", logo: SITE_URL + "/brand/logo.svg" }, { "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: SITE_URL + homeOf(lang), inLanguage: lang }]} />
+        <JsonLd data={[organizationLd(), websiteLd(lang, homeOf(lang))]} />
         <AgeGate title={t.gateTitle} text={t.gateText} ok={t.gateOk} leave={t.gateLeave} />
         <SiteHeader lang={lang} nav={t.nav.filter((n) => !isUnpublishedRoute(n.href))} tagline={t.tagline} cta={t.cta} guides={GUIDES_LABEL[lang]} alternates={alternatesMap()} />
         {children}
