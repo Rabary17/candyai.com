@@ -124,3 +124,14 @@ export const RV_LABELS2: Record<string, T5> = {
   card: { en: "A review as published on Trustpilot, author hidden", fr: "Un avis tel que publié sur Trustpilot, auteur masqué", es: "Una opinión tal como aparece en Trustpilot, autor oculto", de: "Eine Bewertung wie auf Trustpilot veröffentlicht, Autor ausgeblendet", it: "Una recensione come pubblicata su Trustpilot, autore nascosto" },
 };
 export const STRIP_ALT: T5 = { en: "AI characters seen during our tests", fr: "Personnages IA vus pendant nos tests", es: "Personajes de IA vistos en nuestras pruebas", de: "KI-Charaktere aus unseren Tests", it: "Personaggi IA visti durante i nostri test" };
+
+export const RV_LABELS3: Record<string, T5> = {
+  users: { en: "Users", fr: "Utilisateurs", es: "Usuarios", de: "Nutzer", it: "Utenti" },
+  tableTitle: { en: "User ratings side by side", fr: "Les notes des utilisateurs côte à côte", es: "Las notas de los usuarios, lado a lado", de: "Nutzerbewertungen im Vergleich", it: "I voti degli utenti a confronto" },
+  app: { en: "App", fr: "Appli", es: "App", de: "App", it: "App" },
+  source: { en: "Source", fr: "Source", es: "Fuente", de: "Quelle", it: "Fonte" },
+  score: { en: "Score", fr: "Note", es: "Nota", de: "Note", it: "Voto" },
+  count: { en: "Reviews", fr: "Avis", es: "Opiniones", de: "Bewertungen", it: "Recensioni" },
+  complaint: { en: "Main complaint", fr: "Premier reproche", es: "Queja principal", de: "Hauptkritik", it: "Critica principale" },
+  full: { en: "Full analysis", fr: "Analyse complète", es: "Análisis completo", de: "Ganze Analyse", it: "Analisi completa" },
+};

@@ -6,7 +6,7 @@ import { PriceCalculator } from "./PriceCalculator";
 import { Todo, rich } from "./Rich";
 import { TABLES } from "@/data/tables";
 import { APPS } from "@/data/apps";
-import { REVIEWS, THEMES, RV_LABELS, REVIEWS_CHECKED, REVIEWS_EXTRA, STAT_THEMES, RV_LABELS2, STRIP_ALT } from "@/data/reviews";
+import { REVIEWS, THEMES, RV_LABELS, REVIEWS_CHECKED, REVIEWS_EXTRA, STAT_THEMES, RV_LABELS2, STRIP_ALT, RV_LABELS3 } from "@/data/reviews";
 import prices from "@/data/prices.json";
 import { byRoute, isUnpublishedRoute } from "@/lib/content";
 import { T, type Lang } from "@/lib/site";
@@ -126,6 +126,40 @@ export function getMdxComponents(lang: Lang) {
           ) : img}
           <figcaption>{alt}</figcaption>
         </figure>
+      );
+    },
+
+    UserRatings: (p: { apps: string[] }) => {
+      const L3 = (k: string) => RV_LABELS3[k][lang as "en"] ?? RV_LABELS3[k].en;
+      const rows = p.apps.filter((a) => REVIEWS[a]).flatMap((a) => REVIEWS[a].sources.filter((x) => x.status === "ok").map((x, i) => ({ a, x, i })));
+      if (rows.length === 0) return null;
+      const date = new Date(REVIEWS_CHECKED).toLocaleDateString(lang, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+      return (
+        <aside className="uratings" aria-label="user ratings">
+          <div className="ureviews__head"><span className="ureviews__badge">&#9733; {RV_LABELS.badge[lang as "en"] ?? RV_LABELS.badge.en}</span><span className="ureviews__date">{RV_LABELS.checked[lang as "en"] ?? RV_LABELS.checked.en} {date}</span></div>
+          <h3 className="ureviews__title">{L3("tableTitle")}</h3>
+          <div className="table-wrap"><table>
+            <thead><tr><th>{L3("app")}</th><th>{L3("source")}</th><th>{L3("score")}</th><th>{L3("count")}</th><th>{L3("complaint")}</th></tr></thead>
+            <tbody>
+              {rows.map(({ a, x, i }) => {
+                const e = REVIEWS_EXTRA[a];
+                const top = x.platform === "Trustpilot" && e && e.nNeg >= 10 && e.sNeg[0] ? `${STAT_THEMES[e.sNeg[0][0]][lang as "en"] ?? STAT_THEMES[e.sNeg[0][0]].en} (${e.sNeg[0][1]}%)` : "\u2014";
+                const rev0 = APPS[a]?.review?.[lang] ?? APPS[a]?.review?.en;
+                const rev = rev0 && !isUnpublishedRoute(rev0) ? rev0 : undefined;
+                return (
+                  <tr key={a + i}>
+                    <td>{rev ? <Link href={rev}>{APPS[a]?.name ?? a}</Link> : (APPS[a]?.name ?? a)}</td>
+                    <td><a href={x.url} target="_blank" rel="nofollow noopener noreferrer">{x.platform}</a></td>
+                    <td><b className={`uratings__s uratings__s--${x.score! >= 4 ? "good" : x.score! >= 3 ? "mid" : "bad"}`}>{dec ? x.score!.toFixed(1).replace(".", ",") : x.score!.toFixed(1)}/5</b></td>
+                    <td>{x.count}</td>
+                    <td>{top}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table></div>
+          <p className="ureviews__method">{RV_LABELS.method[lang as "en"] ?? RV_LABELS.method.en}</p>
+        </aside>
       );
     },
 
@@ -383,7 +417,7 @@ export function getMdxComponents(lang: Lang) {
       const rev = rev0 && !isUnpublishedRoute(rev0) ? rev0 : undefined;
       return (
         <div className="callout" style={{ display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
-          <div style={{ flex: 1, minWidth: 200 }}><strong>{a.name}</strong>{a.score && <> <span className="appscore">{dec ? a.score.replace(".", ",") : a.score}<small>/10</small></span> <Stars n={Number(a.score)} small /></>}<br /><span style={{ color: "var(--muted)", fontSize: 14 }}>{((a.price as Record<string, string>)[lang] ?? a.price.en)}</span></div>
+          <div style={{ flex: 1, minWidth: 200 }}><strong>{a.name}</strong>{a.score && <> <span className="appscore">{dec ? a.score.replace(".", ",") : a.score}<small>/10</small></span> <Stars n={Number(a.score)} small /></>}<br /><span style={{ color: "var(--muted)", fontSize: 14 }}>{((a.price as Record<string, string>)[lang] ?? a.price.en)}</span>{REVIEWS[id] && <><br /><span className="appusers">{RV_LABELS3.users[lang as "en"] ?? RV_LABELS3.users.en}{" : "}{REVIEWS[id].sources.filter((x) => x.status === "ok").map((x) => `${x.platform} ${dec ? x.score!.toFixed(1).replace(".", ",") : x.score!.toFixed(1)}/5 (${x.count})`).join(" \u00b7 ")}</span></>}</div>
           {rev && <Link href={rev} className="btn btn--ghost">{tx("Read the review", "Lire l’avis")}</Link>}
           {a.program && <AffiliateLink program={a.program as ProgramId} placement="appcard">{tx("Try it", "Essayer")} →</AffiliateLink>}
         </div>
