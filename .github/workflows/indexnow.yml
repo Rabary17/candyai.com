@@ -1,0 +1,41 @@
+# IndexNow : signale à Bing (et aux autres moteurs IndexNow) les pages nouvelles ou modifiées.
+# - après chaque déploiement de production réussi (événement envoyé par Vercel) ;
+# - chaque jour à 05:47 UTC en filet de sécurité, une heure après la publication programmée ;
+# - à la main (Actions > IndexNow > Run workflow), avec « all » pour envoyer tout le sitemap.
+name: IndexNow
+
+on:
+  deployment_status:
+  schedule:
+    - cron: "47 5 * * *"
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "Envoyer toutes les URL du sitemap"
+        type: boolean
+        default: false
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    if: >-
+      github.event_name != 'deployment_status' ||
+      (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Laisser le CDN se mettre à jour
+        if: github.event_name == 'deployment_status'
+        run: sleep 45
+      - name: Envoi IndexNow
+        env:
+          INDEXNOW_ALL: ${{ inputs.all && '1' || '0' }}
+        run: node scripts/seo/indexnow.js
