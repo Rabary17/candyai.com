@@ -6,7 +6,7 @@ import { PriceCalculator } from "./PriceCalculator";
 import { Todo, rich } from "./Rich";
 import { TABLES } from "@/data/tables";
 import { APPS } from "@/data/apps";
-import { REVIEWS, THEMES, RV_LABELS, REVIEWS_CHECKED } from "@/data/reviews";
+import { REVIEWS, THEMES, RV_LABELS, REVIEWS_CHECKED, REVIEWS_EXTRA, STAT_THEMES, RV_LABELS2, STRIP_ALT } from "@/data/reviews";
 import prices from "@/data/prices.json";
 import { byRoute, isUnpublishedRoute } from "@/lib/content";
 import { T, type Lang } from "@/lib/site";
@@ -116,6 +116,19 @@ export function getMdxComponents(lang: Lang) {
     },
 
 
+    Strip: (p: { src: string; credit?: string; program?: string }) => {
+      const alt = (STRIP_ALT[lang as "en"] ?? STRIP_ALT.en) + (p.credit ? ` (${p.credit})` : "");
+      const img = <img src={p.src} alt={alt} loading="lazy" decoding="async" />;
+      return (
+        <figure className="strip">
+          {p.program && p.program in PROGRAMS ? (
+            <AffiliateLink program={p.program as ProgramId} placement="strip" className="strip__link">{img}</AffiliateLink>
+          ) : img}
+          <figcaption>{alt}</figcaption>
+        </figure>
+      );
+    },
+
     UserReviews: (p: { app: string }) => {
       const r = REVIEWS[p.app];
       if (!r) return null;
@@ -124,6 +137,10 @@ export function getMdxComponents(lang: Lang) {
       const date = new Date(REVIEWS_CHECKED).toLocaleDateString(lang, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
       const tone = (n: number) => (n >= 4 ? "good" : n >= 3 ? "mid" : "bad");
       const prog = APPS[p.app]?.program ?? p.app;
+      const x = REVIEWS_EXTRA[p.app];
+      const L2 = (k: string) => RV_LABELS2[k][lang as "en"] ?? RV_LABELS2[k].en;
+      const ST = (k: string) => STAT_THEMES[k][lang as "en"] ?? STAT_THEMES[k].en;
+      const mdate = (d: string) => new Date(d + "-01").toLocaleDateString(lang, { month: "long", year: "numeric", timeZone: "UTC" });
       return (
         <aside className="ureviews" aria-label="user reviews">
           <div className="ureviews__head">
@@ -170,6 +187,32 @@ export function getMdxComponents(lang: Lang) {
               )}
               {r.neg.length > 0 && (
                 <div className="ureviews__col ureviews__col--neg"><h4>{L("dislike")}</h4><ul>{r.neg.map((k) => <li key={k}>{THEMES[k][lang as "en"] ?? THEMES[k].en}</li>)}</ul></div>
+              )}
+            </div>
+          )}
+          {x && (
+            <div className="ureviews__deep">
+              <p className="ureviews__read"><b>{x.read}</b> {L2("read")}</p>
+              <div className="ureviews__stats">
+                {x.nPos >= 10 && x.sPos.length > 0 && (
+                  <div className="ureviews__stat ureviews__stat--pos"><h4>{L2("ofPos")}</h4><ul>{x.sPos.map(([k, v]) => <li key={k}><span>{ST(k)}</span><div><b style={{ width: `${Math.min(100, v * 2)}%` }} /></div><em>{v}%</em></li>)}</ul></div>
+                )}
+                {x.nNeg >= 10 && x.sNeg.length > 0 && (
+                  <div className="ureviews__stat ureviews__stat--neg"><h4>{L2("ofNeg")}</h4><ul>{x.sNeg.map(([k, v]) => <li key={k}><span>{ST(k)}</span><div><b style={{ width: `${Math.min(100, v * 2)}%` }} /></div><em>{v}%</em></li>)}</ul></div>
+                )}
+              </div>
+              <p className="ureviews__note">{L2("kw")}</p>
+              {x.quotes && x.quotes.map((q, i) => (
+                <blockquote key={i} className="ureviews__quote" lang="en">
+                  <p>&ldquo;{q.q}&rdquo;</p>
+                  <cite>{L2("quoted")}, {q.stars}&#9733;, {mdate(q.date)}{L2("original") ? ` (${L2("original")})` : ""}</cite>
+                </blockquote>
+              ))}
+              {x.card && (
+                <figure className="ureviews__shot ureviews__shot--card">
+                  <img src={x.card} alt={`${L2("card")} - ${name}`} loading="lazy" decoding="async" />
+                  <figcaption>{L2("card")}</figcaption>
+                </figure>
               )}
             </div>
           )}
