@@ -1,4 +1,4 @@
-// Données structurées (JSON-LD). Une seule entité éditrice : Anmira Studio (Organization).
+// Données structurées (JSON-LD). Une seule entité éditrice : AI Girlfriend Rated (Organization).
 // Aucune personne n'est déclarée : auteur et éditeur renvoient à l'organisation.
 // Types par page : BlogPosting (blog), Review (fiches d'appli notées), Article + ItemList (classements),
 // Article (guides), WebPage / AboutPage / ContactPage (accueil et pages de service).
@@ -14,10 +14,9 @@ export const orgRef = { "@id": ORG_ID };
 
 export function organizationLd() {
   return {
-    "@context": CTX, "@type": "Organization", "@id": ORG_ID, name: "Anmira Studio", url: SITE_URL + "/",
+    "@context": CTX, "@type": "Organization", "@id": ORG_ID, name: SITE_NAME, url: SITE_URL + "/",
     logo: { "@type": "ImageObject", url: SITE_URL + "/icon-192.png", width: 192, height: 192 },
     address: { "@type": "PostalAddress", streetAddress: "Andranomanalina", addressLocality: "Antananarivo", postalCode: "101", addressCountry: "MG" },
-    brand: { "@type": "Brand", name: SITE_NAME, url: SITE_URL + "/", logo: SITE_URL + "/brand/logo.svg" },
   };
 }
 export function websiteLd(lang: Lang, home: string) {
