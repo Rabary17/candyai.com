@@ -5,6 +5,7 @@ import { AffiliateLink } from "./AffiliateLink";
 import { PriceCalculator } from "./PriceCalculator";
 import { Todo, rich } from "./Rich";
 import { TABLES } from "@/data/tables";
+import { cellFr } from "@/data/tables-fr";
 import { APPS } from "@/data/apps";
 import { REVIEWS, THEMES, RV_LABELS, REVIEWS_CHECKED, REVIEWS_EXTRA, STAT_THEMES, RV_LABELS2, STRIP_ALT, RV_LABELS3 } from "@/data/reviews";
 import prices from "@/data/prices.json";
@@ -362,7 +363,7 @@ export function getMdxComponents(lang: Lang) {
         <div className="table-wrap"><table>
           <thead><tr>{head.map((h) => <th key={h}>{h}</th>)}<th /></tr></thead>
           <tbody>{tb.rows.map((r, i) => (
-            <tr key={i}><td>{rich(r.app)}</td>{r.cells.map((c, k) => <td key={k}>{rich(c)}</td>)}
+            <tr key={i}><td>{rich(fr ? cellFr(r.app) : r.app)}</td>{r.cells.map((c, k) => <td key={k}>{rich(fr ? cellFr(c) : c)}</td>)}
               <td>{r.program ? <AffiliateLink program={r.program as ProgramId} placement={`table-${rows}`} className="btn">{tx("Try", "Voir")}</AffiliateLink> : null}</td></tr>
           ))}</tbody>
         </table></div>
