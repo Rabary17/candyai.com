@@ -16,7 +16,6 @@ export function organizationLd() {
   return {
     "@context": CTX, "@type": "Organization", "@id": ORG_ID, name: SITE_NAME, url: SITE_URL + "/",
     logo: { "@type": "ImageObject", url: SITE_URL + "/icon-192.png", width: 192, height: 192 },
-    address: { "@type": "PostalAddress", streetAddress: "Andranomanalina", addressLocality: "Antananarivo", postalCode: "101", addressCountry: "MG" },
   };
 }
 export function websiteLd(lang: Lang, home: string) {
