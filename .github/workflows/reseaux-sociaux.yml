@@ -1,0 +1,90 @@
+# Publication hebdomadaire sur les réseaux sociaux et blogs satellites.
+# Chaque mardi : une page du site déjà publiée et pas encore partagée, une image 1200x630
+# générée (social/cards/), puis un post par canal configuré. Journal : data/social-log.json.
+#
+# Un canal ne part que si ses secrets existent (GitHub → Settings → Secrets → Actions) :
+#   Bluesky      BLUESKY_HANDLE, BLUESKY_APP_PASSWORD   (mot de passe d'application, pas le vrai)
+#   Mastodon     MASTODON_INSTANCE (ex. https://mastodon.social), MASTODON_TOKEN
+#   Facebook     FB_PAGE_ID, FB_PAGE_TOKEN               (jeton de page longue durée)
+#   Instagram    IG_USER_ID (+ FB_PAGE_TOKEN)            (compte pro relié à la page)
+#   Threads      THREADS_USER_ID, THREADS_TOKEN
+#   Pinterest    PINTEREST_TOKEN, PINTEREST_BOARD_ID
+#   Blogger      GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, BLOGGER_REFRESH_TOKEN, BLOGGER_BLOG_ID
+#   WordPress    WPCOM_SITE (ex. aigirlfriendrated.wordpress.com), WPCOM_TOKEN
+# L'image est d'abord poussée sur le dépôt (public) pour avoir une URL que Meta et Pinterest peuvent lire.
+name: Reseaux sociaux (hebdo)
+
+on:
+  schedule:
+    - cron: "23 9 * * 2"   # mardi 09:23 UTC = 12:23 à Antananarivo
+  workflow_dispatch:
+    inputs:
+      route:
+        description: "Forcer une page (ex. /candy-ai/), vide = automatique"
+        default: ""
+      only:
+        description: "Limiter à certains canaux (ex. bluesky,mastodon), vide = tous"
+        default: ""
+      dry_run:
+        description: "true = génère l'image sans rien publier"
+        type: boolean
+        default: false
+
+concurrency:
+  group: reseaux-sociaux
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      ROUTE: ${{ inputs.route }}
+      ONLY: ${{ inputs.only }}
+      DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow requests
+      - name: Image du jour
+        id: card
+        env:
+          STAGE: card
+        run: python scripts/social/post_weekly.py
+      - name: Pousser l'image (URL publique)
+        if: env.DRY_RUN != '1' && steps.card.outputs.route != ''
+        run: |
+          git config user.name "reseaux-sociaux[bot]"
+          git config user.email "reseaux-sociaux@users.noreply.github.com"
+          git add social/cards
+          git diff --cached --quiet || { git commit -m "Réseaux : image de la semaine [skip ci]" && git push; }
+          sleep 20
+      - name: Publier
+        if: steps.card.outputs.route != ''
+        env:
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          MASTODON_INSTANCE: ${{ secrets.MASTODON_INSTANCE }}
+          MASTODON_TOKEN: ${{ secrets.MASTODON_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          PINTEREST_TOKEN: ${{ secrets.PINTEREST_TOKEN }}
+          PINTEREST_BOARD_ID: ${{ secrets.PINTEREST_BOARD_ID }}
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+          BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+          WPCOM_SITE: ${{ secrets.WPCOM_SITE }}
+          WPCOM_TOKEN: ${{ secrets.WPCOM_TOKEN }}
+        run: python scripts/social/post_weekly.py
+      - name: Journal
+        if: env.DRY_RUN != '1'
+        run: |
+          git add data/social-log.json social/cards || true
+          git diff --cached --quiet || { git commit -m "Réseaux : journal de la semaine [skip ci]" && git pull --rebase && git push; }
