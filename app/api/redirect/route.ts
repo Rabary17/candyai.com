@@ -1,4 +1,4 @@
-const DESTINATION = "https://t.vlmai-5.com/428338/10022/37967?aff_sub5=SF_006OG000004lmDN";
+const DESTINATION = "https://t.vlmai-5.com/428338/9022/34379?aff_sub5=SF_006OG000004lmDN";
 const HEADERS = {
   "Cache-Control": "no-store",
   "X-Robots-Tag": "noindex, nofollow",
