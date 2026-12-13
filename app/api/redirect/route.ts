@@ -1,3 +1,6 @@
+import { after } from "next/server";
+import { put } from "@vercel/blob";
+
 const DESTINATION = "https://t.vlmai-5.com/428338/9022/34379?aff_sub5=SF_006OG000004lmDN";
 const HEADERS = {
   "Cache-Control": "no-store",
@@ -7,12 +10,10 @@ const HEADERS = {
 
 export const dynamic = "force-dynamic";
 
-// Une ligne JSON par appel, lisible dans Vercel > Logs (filtre : "redirect-log").
-function log(request: Request) {
+function entry(request: Request) {
   const h = request.headers;
   const url = new URL(request.url);
-  console.log(JSON.stringify({
-    tag: "redirect-log",
+  return {
     date: new Date().toISOString(),
     method: request.method,
     ip: (h.get("x-forwarded-for") || "").split(",")[0].trim() || h.get("x-real-ip") || "",
@@ -23,7 +24,24 @@ function log(request: Request) {
     userAgent: h.get("user-agent") || "",
     langue: h.get("accept-language") || "",
     query: url.search,
-  }));
+  };
+}
+
+// Journal permanent : un petit fichier JSON par appel dans Vercel Blob (redirect-log/AAAA-MM-JJ/...).
+// Lecture en .txt via /api/redirect-log?key=REDIRECT_LOG_KEY
+function log(request: Request) {
+  const e = entry(request);
+  console.log(JSON.stringify({ tag: "redirect-log", ...e }));
+  if (!process.env.BLOB_READ_WRITE_TOKEN) return;
+  after(async () => {
+    try {
+      await put(`redirect-log/${e.date.slice(0, 10)}/${e.date.replace(/[:.]/g, "-")}.json`, JSON.stringify(e), {
+        access: "public", addRandomSuffix: true, contentType: "application/json",
+      });
+    } catch (err) {
+      console.error("redirect-log blob", err);
+    }
+  });
 }
 
 export function GET(request: Request) {
