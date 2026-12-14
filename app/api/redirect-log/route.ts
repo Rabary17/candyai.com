@@ -14,17 +14,23 @@ export async function GET(request: Request) {
 
   const jour = url.searchParams.get("jour");
   const prefix = "redirect-log/" + (jour && /^\d{4}-\d{2}-\d{2}$/.test(jour) ? jour + "/" : "");
+  const token = process.env.BLOB_READ_WRITE_TOKEN;
+  if (!token) return txt("# Journal indisponible : BLOB_READ_WRITE_TOKEN absent. Créez un store Blob dans Vercel (Storage) et connectez-le au projet, puis redéployez.\n");
   const urls: string[] = [];
-  let cursor: string | undefined;
-  do {
-    const r = await list({ prefix, cursor, limit: 1000 });
-    urls.push(...r.blobs.map((b) => b.url));
-    cursor = r.hasMore ? r.cursor : undefined;
-  } while (cursor);
+  try {
+    let cursor: string | undefined;
+    do {
+      const r = await list({ prefix, cursor, limit: 1000 });
+      urls.push(...r.blobs.map((b) => b.url));
+      cursor = r.hasMore ? r.cursor : undefined;
+    } while (cursor);
+  } catch (err) {
+    return txt(`# Erreur de lecture du store Blob : ${err instanceof Error ? err.message : String(err)}\n`);
+  }
 
   const rows: E[] = [];
   for (let i = 0; i < urls.length; i += 20) {
-    const part = await Promise.all(urls.slice(i, i + 20).map((u) => fetch(u, { cache: "no-store" }).then((r) => r.json()).catch(() => null)));
+    const part = await Promise.all(urls.slice(i, i + 20).map((u) => fetch(u, { cache: "no-store", headers: { Authorization: `Bearer ${token}` } }).then((r) => r.json()).catch(() => null)));
     rows.push(...(part.filter(Boolean) as E[]));
   }
   rows.sort((a, b) => a.date.localeCompare(b.date));
@@ -42,4 +48,8 @@ export async function GET(request: Request) {
       "X-Robots-Tag": "noindex, nofollow",
     },
   });
+}
+
+function txt(body: string) {
+  return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" } });
 }

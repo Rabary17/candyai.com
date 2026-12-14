@@ -35,9 +35,14 @@ function log(request: Request) {
   if (!process.env.BLOB_READ_WRITE_TOKEN) return;
   after(async () => {
     try {
-      await put(`redirect-log/${e.date.slice(0, 10)}/${e.date.replace(/[:.]/g, "-")}.json`, JSON.stringify(e), {
-        access: "public", addRandomSuffix: true, contentType: "application/json",
-      });
+      const path = `redirect-log/${e.date.slice(0, 10)}/${e.date.replace(/[:.]/g, "-")}.json`;
+      const opts = { addRandomSuffix: true, contentType: "application/json" };
+      // Store public ou privé selon la configuration choisie dans Vercel
+      try {
+        await put(path, JSON.stringify(e), { ...opts, access: "public" });
+      } catch {
+        await put(path, JSON.stringify(e), { ...opts, access: "private" });
+      }
     } catch (err) {
       console.error("redirect-log blob", err);
     }
