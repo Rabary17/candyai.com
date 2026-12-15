@@ -68,6 +68,7 @@ export async function DocPage({ lang, slug }: { lang: Lang; slug?: string[] }) {
   return (
     <>
       <JsonLd data={schema} />
+      {lang === "en" && !slug?.length && <div hidden dangerouslySetInnerHTML={{ __html: "<!-- mylead-verification: ce68c28c40f3900eb5a9a90513f9222a -->" }} />}
       {showDisclosure && <div className="disclosure">{t.disclosure} <Link href={t.disclosureLink.href}>{t.disclosureLink.label}</Link></div>}
       <main>
         {bc.length > 1 && (
