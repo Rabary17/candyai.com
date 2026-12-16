@@ -1,7 +1,8 @@
 import { after } from "next/server";
 import { buildEntry, saveEntry, blobConfigured } from "@/lib/redirect-log";
 
-const DESTINATION = "https://t.vlmai-5.com/428338/9022/34379?aff_sub5=SF_006OG000004lmDN";
+// const DESTINATION = "https://t.vlmai-5.com/428338/9022/34379?aff_sub5=SF_006OG000004lmDN";
+const DESTINATION = "https://promptchan.com/m/4MbSJEAgAAMSnxW7qgEjRyw717h2/renaud?landing=/nsfw-ai-chat";
 const HEADERS = {
   "Cache-Control": "no-store",
   "X-Robots-Tag": "noindex, nofollow",
