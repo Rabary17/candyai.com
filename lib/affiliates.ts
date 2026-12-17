@@ -87,8 +87,8 @@ export const PROGRAMS: Record<ProgramId, Program> = {
   },
   "promptchan": {
     name: "PromptChan",
-    url: env("AFF_PROMPTCHAN_URL") ?? "https://t.vlmai-5.com/428338/10338/0?aff_sub5=SF_006OG000004lmDN", // CrakRevenue PPS
-    subParam: env("AFF_PROMPTCHAN_SUB_PARAM") ?? "aff_sub",
+    url: env("AFF_PROMPTCHAN_URL") ?? "https://promptchan.com/m/4MbSJEAgAAMSnxW7qgEjRyw717h2", // Lien affilié direct PromptChan (ancien CrakRevenue PPS : https://t.vlmai-5.com/428338/10338/0?aff_sub5=SF_006OG000004lmDN)
+    subParam: env("AFF_PROMPTCHAN_SUB_PARAM"), // pas de sous-ID connu sur le lien direct PromptChan
     fallback: { en: "/ai-girlfriend/generator/", fr: "/fr/petite-amie-ia/creer/" },
   },
   "dreamgf": {
