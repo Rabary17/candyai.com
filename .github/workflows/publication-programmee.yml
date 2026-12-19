@@ -2,6 +2,9 @@
 # Le build Next.js n'expose que les pages dont la date est atteinte (lib/content.ts).
 # Ce workflow déclenche un rebuild Vercel (commit vide) chaque jour où des pages
 # doivent paraître, jusqu'à la fin du programme (2027-03-06).
+# Déclencheur principal : cron-job.org appelle workflow_dispatch chaque jour à 00:10 UTC
+# (le cron GitHub ci-dessous, souvent en retard de plusieurs heures, reste en secours).
+# Un seul commit de publication par jour : un second run le même jour ne fait rien.
 name: Publication programmee des pages
 
 on:
@@ -20,6 +23,8 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 50
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -33,8 +38,14 @@ jobs:
           fi
           node scripts/seo/pages-du-jour.js | tee /tmp/pages.txt
           echo "n=$(grep -c . /tmp/pages.txt || true)" >> "$GITHUB_OUTPUT"
+      - name: Deja publie aujourd'hui ?
+        id: deja
+        run: |
+          if git log -n 50 --format=%s | grep -q "^Publication programmée: $(date -u +%Y-%m-%d)"; then
+            echo "Publication du jour déjà faite, rien à faire." ; echo "skip=1" >> "$GITHUB_OUTPUT"
+          fi
       - name: Rebuild Vercel (commit vide)
-        if: steps.pages.outputs.n != '0'
+        if: steps.pages.outputs.n != '0' && steps.deja.outputs.skip != '1'
         run: |
           git config user.name "publication-programmee[bot]"
           git config user.email "publication-programmee@users.noreply.github.com"
