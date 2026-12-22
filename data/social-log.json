@@ -13,5 +13,20 @@
       "blogger": "ignoré (secrets absents)",
       "wordpress": "ignoré (secrets absents)"
     }
+  },
+  {
+    "date": "2026-12-22",
+    "route": "/secrets-ai/",
+    "image": "social/cards/2026-12-22-secrets-ai.jpg",
+    "results": {
+      "bluesky": "ignoré (secrets absents)",
+      "mastodon": "ignoré (secrets absents)",
+      "facebook": "ignoré (secrets absents)",
+      "instagram": "ignoré (secrets absents)",
+      "threads": "ignoré (secrets absents)",
+      "pinterest": "ignoré (secrets absents)",
+      "blogger": "ignoré (secrets absents)",
+      "wordpress": "ignoré (secrets absents)"
+    }
   }
 ]
