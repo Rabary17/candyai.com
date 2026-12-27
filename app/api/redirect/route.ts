@@ -1,7 +1,7 @@
 import { after } from "next/server";
 import { buildEntry, saveEntry, blobConfigured } from "@/lib/redirect-log";
 
-const DESTINATION = "https://promptchan.com/m/4MbSJEAgAAMSnxW7qgEjRyw717h2/renaud?landing=/nsfw-ai-chat";
+const DESTINATION = "https://candyai.gg/home2?via=jwi72m";
 
 const HEADERS = {
   "Cache-Control": "no-store",
